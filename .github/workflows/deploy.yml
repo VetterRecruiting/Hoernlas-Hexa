@@ -1,0 +1,100 @@
+# Prüfen und Deployen nach Cloudflare Pages (Projekt hoernlas-hexa).
+#
+# - Pull Request: prüfen, als Vorschau deployen (<branch>.hoernlas-hexa.pages.dev)
+# - Push auf main (= Merge eines freigegebenen PR): prüfen, LIVE deployen
+#
+# Live ist damit immer genau der Stand von main. Nie vom Rechner aus deployen.
+#
+# Benötigtes Repository-Secret: CLOUDFLARE_API_TOKEN
+# (Cloudflare-Token nur mit "Account > Cloudflare Pages > Edit").
+
+name: Prüfen und Deployen
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Minimalrechte: der Workflow liest nur den Code.
+permissions:
+  contents: read
+
+# Live-Deploys laufen nacheinander, nie parallel. Vorschauen desselben
+# PR brechen ältere Läufe ab.
+concurrency:
+  group: deploy-${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: d1be5b226a1c443fff5a8b7c01cff773
+  PAGES_PROJEKT: hoernlas-hexa
+
+jobs:
+  pruefen-und-deployen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Code holen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node einrichten
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Abhängigkeiten installieren (exakt nach package-lock.json)
+        run: npm ci
+
+      - name: Seite prüfen (Verweise, Sprungziele)
+        run: npm run pruefen
+
+      # Forks und Dependabot bekommen keine Actions-Secrets, deshalb dort
+      # nur die Prüfung, keine Vorschau.
+      - name: Pages-Projekt sicherstellen
+        if: >-
+          github.event_name != 'pull_request' ||
+          (github.event.pull_request.head.repo.full_name == github.repository &&
+           github.actor != 'dependabot[bot]')
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects"
+          status=$(curl -sS -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/$PAGES_PROJEKT")
+          if [ "$status" = "404" ]; then
+            echo "Projekt $PAGES_PROJEKT fehlt, wird angelegt."
+            curl -fsS -o /dev/null -X POST "$api" \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              -H "Content-Type: application/json" \
+              --data "{\"name\":\"$PAGES_PROJEKT\",\"production_branch\":\"main\"}"
+          elif [ "$status" != "200" ]; then
+            echo "Cloudflare antwortet mit $status. Token oder Konto prüfen." >&2
+            exit 1
+          fi
+
+      - name: Deployen
+        if: >-
+          github.event_name != 'pull_request' ||
+          (github.event.pull_request.head.repo.full_name == github.repository &&
+           github.actor != 'dependabot[bot]')
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # Branch und Commit über env statt direkt im Skript: Branchnamen
+          # dürfen so keinen Shell-Code einschleusen.
+          ZWEIG: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
+          COMMIT: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -o pipefail
+          npx wrangler pages deploy site \
+            --project-name "$PAGES_PROJEKT" \
+            --branch "$ZWEIG" \
+            --commit-hash "$COMMIT" \
+            --commit-dirty=false 2>&1 | tee deploy.log
+          {
+            echo "### Deploy ($ZWEIG, ${COMMIT:0:7})"
+            grep -Eo 'https://[^ ]+\.pages\.dev' deploy.log | sort -u | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
