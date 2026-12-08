@@ -765,7 +765,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
         <div class="game-overlay" id="gameStart">
           <svg class="mark" viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg>
           <h3>Flieg, Hexe, flieg!</h3>
-          <p>Jedes Tippen gibt der Hexe Auftrieb. Flieg durch die Lücken und berühr weder Hindernis noch Boden. Bereit?</p>
+          <p>Jedes Tippen gibt der Hexe Auftrieb. Flieg durch die Lücken und berühr weder Hindernis noch Boden. Mit jedem Tor wird es etwas schneller. Bereit?</p>
           <button class="btn btn--yellow" id="gameStartBtn" type="button">Los geht's<span class="arr"><svg width="18" height="18"><use href="#pfeil"/></svg></span></button>
         </div>
         <div class="game-overlay" id="gameEnd" hidden>
@@ -1058,7 +1058,10 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
     var KEY='hexaFlug';
     /* Maße in Pixeln und Sekunden. Die Spielhöhe ist fest, damit das Spiel
        auf jedem Gerät gleich schwer ist. */
-    var GRAVITY=1500,FLAP=-430,SPEED=165,SPACING=240,GATE_W=62,FLY_W=58,FLY_H=51,RADIUS=17,GROUND=20;
+    /* Das Tempo steigt mit jedem Tor um ein halbes Prozent, bis auf das
+       1,4-Fache nach 80 Toren. Die Prüfung in lib/bestenliste.mjs rechnet
+       mit diesem Höchsttempo. */
+    var GRAVITY=1500,FLAP=-430,SPEED=165,SPEED_UP=0.005,SPEED_MAX=1.4,SPACING=240,GATE_W=62,FLY_W=58,FLY_H=51,RADIUS=17,GROUND=20;
     var state='idle',W=0,H=0,fx=0,y=0,vy=0,gates=[],made=0,score=0,lastScore=0,lastT=0,raf=0,best=0;
     try{best=Number(localStorage.getItem(KEY+'Best'))||0;}catch(e){}
     elBest.textContent=best;
@@ -1113,11 +1116,12 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
       }else if(state==='play'){
         vy+=GRAVITY*dt;y+=vy*dt;
         if(y<RADIUS){y=RADIUS;vy=0;}
+        var speed=SPEED*Math.min(SPEED_MAX,1+score*SPEED_UP);
         var last=gates[gates.length-1];
         if(!last||last.x<W-SPACING)addGate(last?last.x+SPACING:W+40);
         for(var i=gates.length-1;i>=0;i--){
           var g=gates[i];
-          g.x-=SPEED*dt;
+          g.x-=speed*dt;
           g.el.style.transform='translate3d('+g.x+'px,0,0)';
           if(g.x<-GATE_W){if(g.el.parentNode)g.el.parentNode.removeChild(g.el);gates.splice(i,1);continue;}
           if(!g.passed&&g.x+GATE_W<fx-RADIUS){g.passed=true;score++;elScore.textContent=score;}

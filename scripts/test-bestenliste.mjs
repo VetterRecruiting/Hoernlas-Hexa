@@ -35,7 +35,7 @@ test('Punkte: nur ganze Zahlen im erspielbaren Bereich', () => {
 test('Punkte müssen zur Spielzeit passen', () => {
   assert.equal(hoechstpunkte(0), 0);
   assert.equal(hoechstpunkte(-5), 0);
-  assert.equal(hoechstpunkte(1000), 1);
-  assert.equal(hoechstpunkte(12000), 11);
+  assert.equal(hoechstpunkte(800), 1);
+  assert.equal(hoechstpunkte(9000), 11);
   assert.equal(hoechstpunkte(48 * 3600000), MAX_PUNKTE);
 });
