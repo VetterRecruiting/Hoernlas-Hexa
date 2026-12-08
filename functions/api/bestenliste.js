@@ -1,22 +1,22 @@
-// Gemeinsame Bestenliste der Hexenjagd.
+// Gemeinsame Bestenliste des Hexenflugs.
 //
 //   GET  /api/bestenliste  -> { liste: [{ id, name, punkte }] }  (beste zehn)
 //   POST /api/bestenliste  <- { aktion: "start" }          -> { spiel }
 //   POST /api/bestenliste  <- { spiel, name, punkte }      -> { ok, id, platz, liste }
 //
 // Ein Ergebnis zählt nur mit einem Spiel-Ticket: Der Server gibt es beim
-// Spielstart aus, es gilt einmal und erst nach Ablauf der Spielzeit. So lässt
+// Spielstart aus, es gilt einmal, und die Punktzahl muss zur vergangenen
+// Spielzeit passen. So lässt
 // sich die Liste nicht mit einem einzelnen Aufruf füllen. Fälschungssicher ist
 // das nicht, das Spiel läuft im Browser.
 //
 // Gespeichert werden nur Name, Punkte und Zeitpunkt, keine IP-Adresse.
 // Die Datenbank (D1, Bindung DB) legt scripts/d1-einrichten.mjs an.
-import { nameBereinigen, punktePruefen } from '../../lib/bestenliste.mjs';
+import { nameBereinigen, punktePruefen, hoechstpunkte } from '../../lib/bestenliste.mjs';
 
 const PRO_MINUTE = 20;
 const PRO_TAG = 600;
 const STARTS_PRO_MINUTE = 60;
-const SPIELZEIT_MS = 28000; // 30 Sekunden Spiel, etwas Luft für die Laufzeit der Anfrage
 const TICKET_GILT_MS = 30 * 60000;
 const BEHALTEN = 200;
 
@@ -32,12 +32,14 @@ let bereit = false;
 async function vorbereiten(db) {
   if (bereit) return;
   await db.batch([
-    db.prepare(`CREATE TABLE IF NOT EXISTS eintraege (
+    // Tabelle des früheren Spiels (Hexenjagd), dessen Ergebnisse nicht vergleichbar sind.
+    db.prepare('DROP TABLE IF EXISTS eintraege'),
+    db.prepare(`CREATE TABLE IF NOT EXISTS flug (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
       punkte INTEGER NOT NULL,
       zeit INTEGER NOT NULL)`),
-    db.prepare('CREATE INDEX IF NOT EXISTS eintraege_rang ON eintraege (punkte DESC, zeit ASC)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS flug_rang ON flug (punkte DESC, zeit ASC)'),
     db.prepare(`CREATE TABLE IF NOT EXISTS zaehler (
       fenster TEXT PRIMARY KEY,
       anzahl INTEGER NOT NULL,
@@ -50,7 +52,7 @@ async function vorbereiten(db) {
 }
 
 const besteZehn = (db) =>
-  db.prepare('SELECT id, name, punkte FROM eintraege ORDER BY punkte DESC, zeit ASC, id ASC LIMIT 10');
+  db.prepare('SELECT id, name, punkte FROM flug ORDER BY punkte DESC, zeit ASC, id ASC LIMIT 10');
 
 // Zählt einen Eintrag im Zeitfenster und liefert den neuen Stand.
 async function zaehlen(db, fenster, bis) {
@@ -124,7 +126,9 @@ export async function onRequestPost({ request, env }) {
     if (!ticket || jetzt - ticket.start > TICKET_GILT_MS) {
       return antwort({ fehler: 'Dieses Spiel ist abgelaufen.' }, 409);
     }
-    if (jetzt - ticket.start < SPIELZEIT_MS) return antwort({ fehler: 'Das Spiel läuft noch.' }, 409);
+    if (punkte > hoechstpunkte(jetzt - ticket.start)) {
+      return antwort({ fehler: 'Das Ergebnis passt nicht zur Spielzeit.' }, 409);
+    }
     const geloest = await db.prepare('DELETE FROM spiele WHERE id = ?1 RETURNING id').bind(daten.spiel).first();
     if (!geloest) return antwort({ fehler: 'Dieses Spiel ist abgelaufen.' }, 409);
 
@@ -135,17 +139,17 @@ export async function onRequestPost({ request, env }) {
     }
 
     const neu = await db
-      .prepare('INSERT INTO eintraege (name, punkte, zeit) VALUES (?1, ?2, ?3) RETURNING id')
+      .prepare('INSERT INTO flug (name, punkte, zeit) VALUES (?1, ?2, ?3) RETURNING id')
       .bind(name, punkte, jetzt)
       .first();
 
     const [rang, zehn] = await db.batch([
-      db.prepare('SELECT COUNT(*) + 1 AS platz FROM eintraege WHERE punkte > ?1 OR (punkte = ?1 AND zeit < ?2)')
+      db.prepare('SELECT COUNT(*) + 1 AS platz FROM flug WHERE punkte > ?1 OR (punkte = ?1 AND zeit < ?2)')
         .bind(punkte, jetzt),
       besteZehn(db),
       // Die Tabelle bleibt klein: nur die besten Einträge bleiben stehen.
-      db.prepare(`DELETE FROM eintraege WHERE id NOT IN (
-        SELECT id FROM eintraege ORDER BY punkte DESC, zeit ASC, id ASC LIMIT ?1)`).bind(BEHALTEN),
+      db.prepare(`DELETE FROM flug WHERE id NOT IN (
+        SELECT id FROM flug ORDER BY punkte DESC, zeit ASC, id ASC LIMIT ?1)`).bind(BEHALTEN),
       db.prepare('DELETE FROM zaehler WHERE bis < ?1').bind(jetzt),
     ]);
 

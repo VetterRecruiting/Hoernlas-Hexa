@@ -279,7 +279,7 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .ig-card{border-radius:var(--r-sm);overflow:hidden;background:var(--card);border:1px solid var(--line);min-height:520px}
 .ig-card iframe{display:block;width:100%;height:560px;border:0}
 
-/* ============ HEXENJAGD ============ */
+/* ============ HEXENFLUG ============ */
 .game-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch}
 .game-board{position:relative;height:460px;border-radius:var(--r-md);background:var(--wood);color:var(--on-dark);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .game-hud{position:absolute;z-index:5;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none}
@@ -294,13 +294,18 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .game-nameform{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .game-nameform input{min-height:52px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line-light);background:var(--wood-2);color:var(--on-dark);font:inherit;caret-color:var(--yellow)}
 .game-nameform input::placeholder{color:rgba(240,240,236,.7)}
-.target{position:absolute;z-index:2;width:64px;height:64px;padding:6px;border:0;border-radius:50%;background:var(--wood-2);color:var(--on-dark);cursor:pointer;animation:pop .22s var(--ease-out)}
-.target svg{display:block;width:100%;height:100%}
-.target.gold{background:var(--yellow);color:var(--ink)}
-.target.hit{transform:scale(1.35);opacity:0;transition:transform .2s,opacity .2s}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
-.score-float{position:absolute;z-index:3;font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--yellow);pointer-events:none;animation:floatup .6s var(--ease-out) forwards}
-@keyframes floatup{to{transform:translateY(-44px);opacity:0}}
+.fly-stage{position:absolute;inset:0;z-index:1;cursor:pointer}
+.flyer{position:absolute;left:0;top:0;z-index:3;width:58px;height:51px;color:var(--yellow);will-change:transform}
+.flyer svg{display:block;width:100%;height:100%}
+.gate{position:absolute;left:0;top:0;bottom:0;z-index:2;width:62px;will-change:transform}
+.gate i{position:absolute;left:0;right:0;background:var(--wood-2);box-shadow:inset 0 0 0 1.5px var(--line-light)}
+.gate .gate-top{top:0;border-radius:0 0 16px 16px;border-bottom:10px solid var(--red)}
+.gate .gate-bot{bottom:0;border-radius:16px 16px 0 0;border-top:10px solid var(--red)}
+.fly-ground{position:absolute;left:0;right:0;bottom:0;z-index:3;height:20px;background:var(--wood-2);box-shadow:inset 0 1.5px 0 var(--line-light)}
+.fly-hint{position:absolute;z-index:4;left:0;right:0;bottom:64px;text-align:center;color:var(--on-dark);pointer-events:none}
+.fly-hint[hidden]{display:none}
+.game-board.playing{touch-action:none}
+.game-board.crashed .flyer{color:var(--red);transition:color .15s}
 .board-panel{padding:28px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line)}
 .board-panel h3{font-size:1.5rem;margin-bottom:16px}
 .board-list{list-style:none;padding:0}
@@ -389,7 +394,6 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
   .g-more{aspect-ratio:auto;align-self:start;min-height:0;height:calc((100vw - 2 * var(--pad) - 12px) / 2 * 1.5)}
   .cap b{font-size:1.0625rem}
   .ig-grid{grid-template-columns:minmax(0,1fr)}
-  .game-board{height:420px}
   .foot-top{grid-template-columns:minmax(0,1fr)}
   .lb-prev{left:8px}.lb-next{right:8px}
 }
@@ -424,7 +428,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
       <a href="#bilder">Bilder</a>
       <a href="#presse">Presse</a>
       <a href="#kontakt">Kontakt</a>
-      <a href="#hexenspiel">Hexenjagd</a>
+      <a href="#hexenspiel">Hexenflug</a>
     </nav>
     <a href="#kontakt" class="btn btn--sm nav-cta">Mitmachen<span class="arr"><svg width="16" height="16"><use href="#pfeil"/></svg></span></a>
     <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
@@ -442,7 +446,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
   <a href="#bilder">Bilder</a>
   <a href="#presse">Presse</a>
   <a href="#kontakt">Kontakt</a>
-  <a href="#hexenspiel">Hexenjagd</a>
+  <a href="#hexenspiel">Hexenflug</a>
   <div class="mm-foot">
     <a href="#kontakt" class="btn btn--sm">Mitmachen<span class="arr"><svg width="16" height="16"><use href="#pfeil"/></svg></span></a>
     <a href="mailto:hoernleshexa@gmail.com" class="btn btn--sm btn--line">Mail schreiben</a>
@@ -740,27 +744,32 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
   </div>
 </section>
 
-<!-- HEXENJAGD (Spiel) -->
+<!-- HEXENFLUG (Spiel) -->
 <section id="hexenspiel" class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <h2>Die <em>Hexenjagd</em></h2>
-      <p>Tippe in 30 Sekunden so viele Hexen wie möglich! Die goldene Hexe zählt fünffach. Danach trägst du dich in die Bestenliste ein - sie ist für alle sichtbar.</p>
+      <h2>Der <em>Hexenflug</em></h2>
+      <p>Tippe, klicke oder drück die Leertaste, damit die Hexe steigt. Flieg durch die Lücken, ohne anzustoßen - jedes Tor zählt einen Punkt. Danach trägst du dich in die Bestenliste ein - sie ist für alle sichtbar.</p>
     </div>
     <div class="game-wrap">
       <div class="game-board" id="gameBoard">
         <div class="game-hud">
-          <span class="pill">Zeit <b id="gameTime">30</b>s</span>
-          <span class="pill">Hexen <b id="gameScore">0</b></span>
+          <span class="pill">Bestwert <b id="gameBest">0</b></span>
+          <span class="pill">Tore <b id="gameScore">0</b></span>
         </div>
+        <div class="fly-stage" id="flyStage" aria-hidden="true">
+          <div class="flyer" id="flyer"><svg viewBox="0 -16 96 84"><use href="#hexe"/></svg></div>
+          <div class="fly-ground"></div>
+        </div>
+        <p class="fly-hint" id="flyHint" hidden>Tippen, klicken oder Leertaste zum Losfliegen</p>
         <div class="game-overlay" id="gameStart">
           <svg class="mark" viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg>
-          <h3>Fang die Hexen!</h3>
-          <p>Tippe die Hexen, bevor sie verschwinden. Die goldene zählt ×5. Bereit?</p>
+          <h3>Flieg, Hexe, flieg!</h3>
+          <p>Jedes Tippen gibt der Hexe Auftrieb. Flieg durch die Lücken und berühr weder Hindernis noch Boden. Bereit?</p>
           <button class="btn btn--yellow" id="gameStartBtn" type="button">Los geht's<span class="arr"><svg width="18" height="18"><use href="#pfeil"/></svg></span></button>
         </div>
         <div class="game-overlay" id="gameEnd" hidden>
-          <p>Zeit um! Du hast gefangen:</p>
+          <p>Abgestürzt! Geschaffte Tore:</p>
           <div class="big" id="gameFinal">0</div>
           <form class="game-nameform" id="gameForm">
             <input type="text" id="gameName" maxlength="16" placeholder="Dein Name" autocomplete="off" aria-label="Dein Name">
@@ -806,7 +815,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
         <a href="#termine">Termine</a>
         <a href="#bilder">Bilder</a>
         <a href="#kontakt">Kontakt</a>
-        <a href="#hexenspiel">Hexenjagd</a>
+        <a href="#hexenspiel">Hexenflug</a>
         <a href="mailto:hoernleshexa@gmail.com">hoernleshexa@gmail.com</a>
       </div>
     </div>
@@ -1030,11 +1039,11 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
     try{if(localStorage.getItem('igConsent')==='1')loadFeed();}catch(e){}
   }
 
-  /* ---- Hexenjagd ---- */
+  /* ---- Hexenflug ---- */
   var board=document.getElementById('gameBoard');
   if(board){
-    var elTime=document.getElementById('gameTime'),
-        elScore=document.getElementById('gameScore'),
+    var elScore=document.getElementById('gameScore'),
+        elBest=document.getElementById('gameBest'),
         elStart=document.getElementById('gameStart'),
         elStartBtn=document.getElementById('gameStartBtn'),
         elEnd=document.getElementById('gameEnd'),
@@ -1042,78 +1051,117 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
         elForm=document.getElementById('gameForm'),
         elName=document.getElementById('gameName'),
         elAgain=document.getElementById('gameAgain'),
+        elHint=document.getElementById('flyHint'),
+        stage=document.getElementById('flyStage'),
+        flyer=document.getElementById('flyer'),
         boardList=document.getElementById('boardList');
-    var KEY='hexaScores';
-    var HEXE='<svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg>';
-    var score=0,timeLeft=30,running=false,spawnT=null,tickT=null,lastScore=0;
+    var KEY='hexaFlug';
+    /* Maße in Pixeln und Sekunden. Die Spielhöhe ist fest, damit das Spiel
+       auf jedem Gerät gleich schwer ist. */
+    var GRAVITY=1500,FLAP=-430,SPEED=165,SPACING=240,GATE_W=62,FLY_W=58,FLY_H=51,RADIUS=17,GROUND=20;
+    var state='idle',W=0,H=0,fx=0,y=0,vy=0,gates=[],made=0,score=0,lastScore=0,lastT=0,raf=0,best=0;
+    try{best=Number(localStorage.getItem(KEY+'Best'))||0;}catch(e){}
+    elBest.textContent=best;
 
     var rnd=function(min,max){return Math.random()*(max-min)+min;};
+    var active=function(){return state==='ready'||state==='play';};
 
-    var floatPts=function(target,pts){
-      if(reduce)return;
-      var f=document.createElement('span');
-      f.className='score-float';f.textContent='+'+pts;
-      f.style.left=target.style.left;f.style.top=target.style.top;
-      board.appendChild(f);
-      setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);},600);
+    var place=function(){
+      var tilt=state==='play'?Math.max(-20,Math.min(55,vy/11)):0;
+      flyer.style.transform='translate3d('+(fx-FLY_W/2)+'px,'+(y-FLY_H/2)+'px,0) rotate('+tilt+'deg)';
     };
 
-    var spawn=function(){
-      if(!running)return;
-      var gold=Math.random()<0.16;
-      var b=document.createElement('button');
-      b.type='button';
-      b.className='target'+(gold?' gold':'');
-      b.setAttribute('aria-label',gold?'Goldene Hexe':'Hexe');
-      b.innerHTML=HEXE;
-      var pad=14,w=board.clientWidth,h=board.clientHeight,size=64;
-      b.style.left=rnd(pad,Math.max(pad,w-size-pad))+'px';
-      b.style.top=rnd(58,Math.max(62,h-size-pad))+'px';
-      var pts=gold?5:1;
-      var life=gold?rnd(700,950):rnd(900,1350);
-      var killed=false;
-      var remove=function(){if(b.parentNode)b.parentNode.removeChild(b);};
-      var lifeT=setTimeout(remove,life);
-      b.addEventListener('click',function(){
-        if(killed||!running)return;killed=true;
-        clearTimeout(lifeT);
-        score+=pts;elScore.textContent=score;
-        floatPts(b,pts);
-        if(reduce){remove();}else{b.classList.add('hit');setTimeout(remove,200);}
-      });
-      board.appendChild(b);
-      var base=Math.max(380,760-(30-timeLeft)*14);
-      spawnT=setTimeout(spawn,rnd(base*0.6,base));
+    var addGate=function(x){
+      /* Die Lücke wird mit jedem Tor etwas enger. */
+      var gap=Math.max(132,172-made*2);made++;
+      var mid=rnd(58+gap/2,H-GROUND-14-gap/2);
+      var el=document.createElement('div');el.className='gate';
+      var top=document.createElement('i');top.className='gate-top';top.style.height=(mid-gap/2)+'px';
+      var bot=document.createElement('i');bot.className='gate-bot';bot.style.height=(H-(mid+gap/2))+'px';
+      el.appendChild(top);el.appendChild(bot);stage.appendChild(el);
+      var g={x:x,top:mid-gap/2,bottom:mid+gap/2,el:el,passed:false};
+      el.style.transform='translate3d('+x+'px,0,0)';
+      gates.push(g);
     };
 
-    var clearTargets=function(){
-      var nodes=board.querySelectorAll('.target,.score-float');
-      for(var i=0;i<nodes.length;i++){if(nodes[i].parentNode)nodes[i].parentNode.removeChild(nodes[i]);}
+    var clearGates=function(){
+      for(var i=0;i<gates.length;i++){if(gates[i].el.parentNode)gates[i].el.parentNode.removeChild(gates[i].el);}
+      gates=[];made=0;
     };
 
     var end=function(){
-      running=false;
-      clearInterval(tickT);clearTimeout(spawnT);
-      clearTargets();
       lastScore=score;
+      if(score>best){best=score;elBest.textContent=best;try{localStorage.setItem(KEY+'Best',String(best));}catch(e){}}
       elFinal.textContent=score;
       elEnd.hidden=false;
       setTimeout(function(){try{elName.focus();}catch(e){}},60);
     };
 
-    var tick=function(){
-      timeLeft--;elTime.textContent=Math.max(0,timeLeft);
-      if(timeLeft<=0)end();
+    var crash=function(){
+      if(state!=='play'&&state!=='ready')return;
+      state='over';
+      cancelAnimationFrame(raf);
+      board.classList.remove('playing');board.classList.add('crashed');
+      elHint.hidden=true;
+      setTimeout(end,550);
+    };
+
+    var frame=function(ts){
+      var dt=Math.min((ts-lastT)/1000,0.034);lastT=ts;
+      if(state==='ready'){
+        y=H*0.45+Math.sin(ts/280)*6;
+      }else if(state==='play'){
+        vy+=GRAVITY*dt;y+=vy*dt;
+        if(y<RADIUS){y=RADIUS;vy=0;}
+        var last=gates[gates.length-1];
+        if(!last||last.x<W-SPACING)addGate(last?last.x+SPACING:W+40);
+        for(var i=gates.length-1;i>=0;i--){
+          var g=gates[i];
+          g.x-=SPEED*dt;
+          g.el.style.transform='translate3d('+g.x+'px,0,0)';
+          if(g.x<-GATE_W){if(g.el.parentNode)g.el.parentNode.removeChild(g.el);gates.splice(i,1);continue;}
+          if(!g.passed&&g.x+GATE_W<fx-RADIUS){g.passed=true;score++;elScore.textContent=score;}
+          if(fx+RADIUS-3>g.x&&fx-RADIUS+3<g.x+GATE_W&&(y-RADIUS<g.top||y+RADIUS>g.bottom)){place();crash();return;}
+        }
+        if(y+RADIUS>H-GROUND){y=H-GROUND-RADIUS;place();crash();return;}
+      }
+      place();
+      if(active())raf=requestAnimationFrame(frame);
     };
 
     var start=function(){
-      score=0;timeLeft=30;running=true;
-      elScore.textContent='0';elTime.textContent='30';
-      elStart.hidden=true;elEnd.hidden=true;
-      clearTargets();
-      tickT=setInterval(tick,1000);
-      spawn();
+      cancelAnimationFrame(raf);
+      W=board.clientWidth;H=board.clientHeight;
+      fx=Math.max(70,W*0.24);
+      clearGates();
+      score=0;vy=0;y=H*0.45;
+      elScore.textContent='0';
+      elStart.hidden=true;elEnd.hidden=true;elHint.hidden=false;
+      board.classList.remove('crashed');board.classList.add('playing');
+      state='ready';
+      lastT=performance.now();
+      place();
+      raf=requestAnimationFrame(frame);
     };
+
+    var flap=function(){
+      if(state==='ready'){state='play';elHint.hidden=true;}
+      if(state==='play')vy=FLAP;
+    };
+
+    board.addEventListener('pointerdown',function(e){
+      if(!active())return;
+      e.preventDefault();flap();
+    });
+    document.addEventListener('keydown',function(e){
+      if(!active()||e.repeat)return;
+      if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();flap();}
+    });
+    document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='play')crash();});
+    window.addEventListener('resize',function(){if(active())W=board.clientWidth;});
+
+    /* Ruhebild vor dem ersten Start. */
+    H=board.clientHeight;fx=Math.max(70,board.clientWidth*0.24);y=H*0.45;place();
 
     var getScores=function(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return [];}};
     var saveScores=function(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}};
