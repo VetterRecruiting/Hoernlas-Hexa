@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "pruefen": "node scripts/pruefen.mjs",
-    "vorschau": "npx serve site -l 4180"
+    "pruefen": "node scripts/pruefen.mjs && node --check functions/api/bestenliste.js && node --test scripts/test-bestenliste.mjs",
+    "vorschau": "wrangler pages dev site --port 4180 --d1 DB=hoernlas-hexa-lokal"
   },
   "devDependencies": {
     "wrangler": "4.169.1"

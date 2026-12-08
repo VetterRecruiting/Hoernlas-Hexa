@@ -311,6 +311,8 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .board-list li.me{color:var(--red)}
 .board-list li.me .rank{color:inherit}
 .board-list .board-empty{display:block;color:var(--muted)}
+.board-note{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem;line-height:1.5}
+.game-nameform button:disabled{opacity:.6;cursor:progress}
 
 /* ============ FOOTER ============ */
 footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clamp(56px,7vw,96px) 0 28px}
@@ -743,7 +745,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
   <div class="wrap">
     <div class="sec-head rv">
       <h2>Die <em>Hexenjagd</em></h2>
-      <p>Tippe in 30 Sekunden so viele Hexen wie möglich! Die goldene Hexe zählt fünffach. Danach trägst du dich in die Bestenliste ein - sie wird in deinem Browser gespeichert.</p>
+      <p>Tippe in 30 Sekunden so viele Hexen wie möglich! Die goldene Hexe zählt fünffach. Danach trägst du dich in die Bestenliste ein - sie ist für alle sichtbar.</p>
     </div>
     <div class="game-wrap">
       <div class="game-board" id="gameBoard">
@@ -769,7 +771,8 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
       </div>
       <div class="board-panel">
         <h3>Bestenliste</h3>
-        <ol class="board-list" id="boardList"><li class="board-empty">Noch keine Einträge - sei die Erste!</li></ol>
+        <ol class="board-list" id="boardList" aria-live="polite"><li class="board-empty">Bestenliste wird geladen.</li></ol>
+        <p class="board-note" id="boardNote" role="status" hidden></p>
       </div>
     </div>
   </div>
@@ -1115,32 +1118,77 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
     var getScores=function(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return [];}};
     var saveScores=function(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}};
 
-    var render=function(highlightId){
-      var s=getScores().sort(function(a,b){return b.score-a.score;}).slice(0,10);
-      if(!s.length){boardList.innerHTML='<li class="board-empty">Noch keine Einträge - sei die Erste!</li>';return;}
-      boardList.innerHTML=s.map(function(e,i){
-        var cls=(highlightId!=null&&e._id===highlightId)?'me':'';
-        return '<li class="'+cls+'"><span class="rank">'+(i+1)+'.</span><span class="who"></span><span class="pts">'+Number(e.score)+'</span></li>';
+    /* Die Liste kommt vom Server (für alle sichtbar). Ist er nicht
+       erreichbar, zeigt die Seite die Ergebnisse dieses Geräts. */
+    var API='/api/bestenliste';
+    var elNote=document.getElementById('boardNote'),
+        elSend=elForm.querySelector('button[type="submit"]');
+    var NUR_HIER='Die gemeinsame Bestenliste ist gerade nicht erreichbar. Du siehst die Ergebnisse von diesem Gerät.';
+
+    var note=function(text){elNote.textContent=text||'';elNote.hidden=!text;};
+
+    var paint=function(rows,highlightId){
+      if(!rows.length){boardList.innerHTML='<li class="board-empty">Noch keine Einträge - sei die Erste!</li>';return;}
+      boardList.innerHTML=rows.map(function(e,i){
+        var cls=(highlightId!=null&&e.id===highlightId)?'me':'';
+        return '<li class="'+cls+'"><span class="rank">'+(i+1)+'.</span><span class="who"></span><span class="pts">'+Number(e.punkte)+'</span></li>';
       }).join('');
       var whos=boardList.querySelectorAll('.who');
-      s.forEach(function(e,i){whos[i].textContent=e.name;});
+      rows.forEach(function(e,i){whos[i].textContent=e.name;});
+    };
+
+    var renderLocal=function(highlightId){
+      var s=getScores().sort(function(a,b){return b.score-a.score;}).slice(0,10);
+      paint(s.map(function(e){return {id:e._id,name:e.name,punkte:e.score};}),highlightId);
+    };
+
+    /* Anfrage mit Zeitgrenze; liefert die Antwort oder null. */
+    var ask=function(options,done){
+      if(!window.fetch){done(null);return;}
+      var ctl=window.AbortController?new AbortController():null;
+      var t=setTimeout(function(){if(ctl)ctl.abort();},6000);
+      if(ctl)options.signal=ctl.signal;
+      fetch(API,options).then(function(r){
+        return r.json().then(function(d){return {ok:r.ok,status:r.status,data:d};});
+      }).then(function(res){clearTimeout(t);done(res);},function(){clearTimeout(t);done(null);});
+    };
+
+    var load=function(){
+      ask({headers:{'Accept':'application/json'}},function(res){
+        if(res&&res.ok&&res.data&&res.data.liste){note('');paint(res.data.liste);}
+        else{renderLocal();note(NUR_HIER);}
+      });
     };
 
     elStartBtn.addEventListener('click',start);
     elAgain.addEventListener('click',start);
     elForm.addEventListener('submit',function(ev){
       ev.preventDefault();
+      if(elSend.disabled)return;
       var name=(elName.value||'').trim().slice(0,16)||'Anonyme Hexe';
+      var punkte=lastScore;
       var all=getScores();
       var id=Date.now()+'-'+Math.round(Math.random()*1e6);
-      all.push({name:name,score:lastScore,_id:id,t:Date.now()});
+      all.push({name:name,score:punkte,_id:id,t:Date.now()});
       saveScores(all);
-      render(id);
-      elName.value='';
-      elEnd.hidden=true;elStart.hidden=false;
+      elSend.disabled=true;
+      ask({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,punkte:punkte})},function(res){
+        elSend.disabled=false;
+        if(res&&res.ok&&res.data&&res.data.liste){
+          paint(res.data.liste,res.data.id);
+          note(res.data.platz>10?'Dein Ergebnis liegt auf Platz '+res.data.platz+'. Für die Liste braucht es die besten zehn.':'');
+        }else if(res&&res.status===429&&res.data&&res.data.fehler){
+          renderLocal(id);note(res.data.fehler);
+        }else{
+          renderLocal(id);
+          note('Die gemeinsame Bestenliste ist gerade nicht erreichbar. Dein Ergebnis ist nur auf diesem Gerät gespeichert.');
+        }
+        elName.value='';
+        elEnd.hidden=true;elStart.hidden=false;
+      });
     });
 
-    render();
+    load();
   }
 })();
 </script>
