@@ -1,0 +1,13 @@
+{
+  "name": "hoernlas-hexa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "pruefen": "node scripts/pruefen.mjs",
+    "vorschau": "npx serve site -l 4180"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}
