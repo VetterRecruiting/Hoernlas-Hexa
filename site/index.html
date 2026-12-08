@@ -283,8 +283,10 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 
 /* ============ HEXENFLUG ============ */
 .game-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch}
-.game-board{position:relative;height:460px;border-radius:var(--r-md);background:var(--wood);color:var(--on-dark);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.game-hud{position:absolute;z-index:5;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none}
+.game-board{position:relative;height:460px;height:min(460px,max(300px,calc(100svh - 32px)));border-radius:var(--r-md);background:var(--wood);color:var(--on-dark);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;contain:layout paint}
+.game-hud{position:absolute;z-index:5;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.pill-btn{pointer-events:auto;min-height:44px;padding:0 16px;border:0;color:inherit;font:inherit;font-size:.9375rem;cursor:pointer;touch-action:manipulation}
+.pill-btn:hover{background:var(--red-deep)}
 .pill{padding:8px 14px;border-radius:999px;background:var(--wood-2);font-size:.9375rem;font-variant-numeric:tabular-nums}
 .pill b{color:var(--yellow)}
 .game-overlay{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:rgba(43,31,24,.94)}
@@ -294,7 +296,7 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .game-overlay .mark{width:72px;color:var(--yellow)}
 .game-overlay .big{font-family:var(--display);font-weight:700;font-size:5rem;letter-spacing:-.04em;line-height:.9;color:var(--yellow)}
 .game-nameform{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.game-nameform input{min-height:52px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line-light);background:var(--wood-2);color:var(--on-dark);font:inherit;caret-color:var(--yellow)}
+.game-nameform input{min-height:52px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line-light);background:var(--wood-2);color:var(--on-dark);font:inherit;font-size:max(16px,1rem);caret-color:var(--yellow)}
 .game-nameform input::placeholder{color:rgba(240,240,236,.7)}
 .fly-stage{position:absolute;inset:0;z-index:1;cursor:pointer}
 .flyer{position:absolute;left:0;top:0;z-index:3;width:58px;height:51px;color:var(--yellow);will-change:transform}
@@ -307,6 +309,11 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .fly-hint{position:absolute;z-index:4;left:0;right:0;bottom:64px;text-align:center;color:var(--on-dark);pointer-events:none}
 .fly-hint[hidden]{display:none}
 .game-board.playing{touch-action:none}
+/* Während des Flugs: Seite steht still, ein Tipp irgendwo zählt, die Navigation tritt zurück. */
+html.flying,html.flying body{touch-action:none;overscroll-behavior:none}
+html.flying header{opacity:0;visibility:hidden}
+header{transition:opacity .2s,visibility .2s}
+.game-overlay.guard{pointer-events:none}
 .game-board.crashed .flyer{color:var(--red);transition:color .15s}
 .board-panel{padding:28px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line)}
 .board-panel h3{font-size:1.5rem;margin-bottom:16px}
@@ -756,13 +763,14 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
       <div class="game-board" id="gameBoard">
         <div class="game-hud">
           <span class="pill">Bestwert <b id="gameBest">0</b></span>
+          <button class="pill pill-btn" id="gameSound" type="button" aria-pressed="true">Ton an</button>
           <span class="pill">Tore <b id="gameScore">0</b></span>
         </div>
         <div class="fly-stage" id="flyStage" aria-hidden="true">
           <div class="flyer" id="flyer"><svg viewBox="0 -16 96 84"><use href="#hexe"/></svg></div>
           <div class="fly-ground"></div>
         </div>
-        <p class="fly-hint" id="flyHint" hidden>Tippen, klicken oder Leertaste zum Losfliegen</p>
+        <p class="fly-hint" id="flyHint" hidden>Irgendwo tippen, klicken oder Leertaste zum Losfliegen</p>
         <div class="game-overlay" id="gameStart">
           <svg class="mark" viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg>
           <h3>Flieg, Hexe, flieg!</h3>
@@ -1057,22 +1065,62 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
         flyer=document.getElementById('flyer'),
         boardList=document.getElementById('boardList');
     var KEY='hexaFlug';
-    /* Maße in Pixeln und Sekunden. Die Spielhöhe ist fest, damit das Spiel
-       auf jedem Gerät gleich schwer ist. */
-    /* Das Tempo steigt mit jedem Tor um ein halbes Prozent, bis auf das
-       1,4-Fache nach 80 Toren. Die Prüfung in lib/bestenliste.mjs rechnet
-       mit diesem Höchsttempo. */
+    var root=document.documentElement,
+        elSound=document.getElementById('gameSound');
+    /* Maße in Pixeln und Sekunden. Das Tempo steigt mit jedem Tor um ein
+       halbes Prozent, bis auf das 1,4-Fache nach 80 Toren. Die Prüfung in
+       lib/bestenliste.mjs rechnet mit diesem Höchsttempo. */
     var GRAVITY=1500,FLAP=-430,SPEED=165,SPEED_UP=0.005,SPEED_MAX=1.4,SPACING=240,GATE_W=62,FLY_W=58,FLY_H=51,RADIUS=17,GROUND=20;
-    var state='idle',W=0,H=0,fx=0,y=0,vy=0,gates=[],made=0,score=0,lastScore=0,lastT=0,raf=0,best=0;
+    /* Die Physik läuft in festen Schritten, unabhängig von der Bildrate:
+       Das Spiel ist auf jedem Gerät gleich schnell, auch wenn Bilder ausfallen. */
+    var STEP=1/120,MAX_CATCHUP=0.1;
+    var state='idle',locked=false,W=0,H=0,fx=0,y=0,vy=0,gates=[],made=0,score=0,lastScore=0,lastT=0,acc=0,raf=0,best=0;
     try{best=Number(localStorage.getItem(KEY+'Best'))||0;}catch(e){}
     elBest.textContent=best;
 
     var rnd=function(min,max){return Math.random()*(max-min)+min;};
     var active=function(){return state==='ready'||state==='play';};
+    var finePointer=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
+
+    /* ---- Ton: kurzer Zweiklang je Tor, erzeugt im Browser ---- */
+    var audio=null,muted=false;
+    try{muted=localStorage.getItem(KEY+'Mute')==='1';}catch(e){}
+    var showSound=function(){
+      elSound.textContent=muted?'Ton aus':'Ton an';
+      elSound.setAttribute('aria-pressed',muted?'false':'true');
+    };
+    /* Muss aus einem Tipp oder Klick heraus laufen, sonst bleibt der Ton stumm. */
+    var wakeAudio=function(){
+      if(muted)return;
+      try{
+        if(!audio){var AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC();}
+        if(audio&&audio.state!=='running')audio.resume();
+      }catch(e){audio=null;}
+    };
+    var bling=function(){
+      if(muted||!audio||audio.state!=='running')return;
+      try{
+        var t=audio.currentTime,g=audio.createGain(),o=audio.createOscillator();
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(0.14,t+0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+0.24);
+        o.type='triangle';
+        o.frequency.setValueAtTime(1047,t);
+        o.frequency.setValueAtTime(1568,t+0.07);
+        o.connect(g);g.connect(audio.destination);
+        o.start(t);o.stop(t+0.26);
+      }catch(e){}
+    };
+    elSound.addEventListener('click',function(){
+      muted=!muted;
+      try{localStorage.setItem(KEY+'Mute',muted?'1':'0');}catch(e){}
+      showSound();wakeAudio();
+    });
+    showSound();
 
     var place=function(){
       var tilt=state==='play'?Math.max(-20,Math.min(55,vy/11)):0;
-      flyer.style.transform='translate3d('+(fx-FLY_W/2)+'px,'+(y-FLY_H/2)+'px,0) rotate('+tilt+'deg)';
+      flyer.style.transform='translate3d('+(fx-FLY_W/2).toFixed(1)+'px,'+(y-FLY_H/2).toFixed(1)+'px,0) rotate('+tilt.toFixed(1)+'deg)';
     };
 
     var addGate=function(x){
@@ -1082,10 +1130,10 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
       var el=document.createElement('div');el.className='gate';
       var top=document.createElement('i');top.className='gate-top';top.style.height=(mid-gap/2)+'px';
       var bot=document.createElement('i');bot.className='gate-bot';bot.style.height=(H-(mid+gap/2))+'px';
-      el.appendChild(top);el.appendChild(bot);stage.appendChild(el);
-      var g={x:x,top:mid-gap/2,bottom:mid+gap/2,el:el,passed:false};
-      el.style.transform='translate3d('+x+'px,0,0)';
-      gates.push(g);
+      el.appendChild(top);el.appendChild(bot);
+      el.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';
+      stage.appendChild(el);
+      gates.push({x:x,top:mid-gap/2,bottom:mid+gap/2,el:el,passed:false});
     };
 
     var clearGates=function(){
@@ -1093,42 +1141,69 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
       gates=[];made=0;
     };
 
+    /* Sperrt das Scrollen der Seite während des Flugs und gibt es danach frei. */
+    var lock=function(on){
+      locked=on;
+      root.classList.toggle('flying',on);
+    };
+
     var end=function(){
+      lock(false);
       lastScore=score;
       if(score>best){best=score;elBest.textContent=best;try{localStorage.setItem(KEY+'Best',String(best));}catch(e){}}
       elFinal.textContent=score;
+      /* Kurze Schonfrist: ein Tipp, der noch dem Flug galt, löst keinen Knopf aus. */
+      elEnd.classList.add('guard');
       elEnd.hidden=false;
-      setTimeout(function(){try{elName.focus();}catch(e){}},60);
+      setTimeout(function(){elEnd.classList.remove('guard');},450);
+      /* Nur mit Maus und Tastatur ins Namensfeld springen. Auf dem Handy
+         würde die Tastatur aufklappen und die Seite verschieben. */
+      if(finePointer)setTimeout(function(){try{elName.focus({preventScroll:true});}catch(e){}},60);
     };
 
     var crash=function(){
-      if(state!=='play'&&state!=='ready')return;
+      if(!active())return;
       state='over';
       cancelAnimationFrame(raf);
       board.classList.remove('playing');board.classList.add('crashed');
       elHint.hidden=true;
+      place();
       setTimeout(end,550);
     };
 
+    /* Ein fester Physikschritt. Liefert false, wenn die Hexe abstürzt. */
+    var step=function(){
+      vy+=GRAVITY*STEP;y+=vy*STEP;
+      if(y<RADIUS){y=RADIUS;vy=0;}
+      var speed=SPEED*Math.min(SPEED_MAX,1+score*SPEED_UP);
+      var last=gates[gates.length-1];
+      if(!last||last.x<W-SPACING)addGate(last?last.x+SPACING:W+40);
+      for(var i=gates.length-1;i>=0;i--){
+        var g=gates[i];
+        g.x-=speed*STEP;
+        if(g.x<-GATE_W){if(g.el.parentNode)g.el.parentNode.removeChild(g.el);gates.splice(i,1);continue;}
+        if(!g.passed&&g.x+GATE_W<fx-RADIUS){g.passed=true;score++;elScore.textContent=score;bling();}
+        if(fx+RADIUS-3>g.x&&fx-RADIUS+3<g.x+GATE_W&&(y-RADIUS<g.top||y+RADIUS>g.bottom))return false;
+      }
+      if(y+RADIUS>H-GROUND){y=H-GROUND-RADIUS;return false;}
+      return true;
+    };
+
     var frame=function(ts){
-      var dt=Math.min((ts-lastT)/1000,0.034);lastT=ts;
+      var passed=(ts-lastT)/1000;lastT=ts;
+      if(passed<0)passed=0;
+      if(passed>MAX_CATCHUP)passed=MAX_CATCHUP;
       if(state==='ready'){
         y=H*0.45+Math.sin(ts/280)*6;
       }else if(state==='play'){
-        vy+=GRAVITY*dt;y+=vy*dt;
-        if(y<RADIUS){y=RADIUS;vy=0;}
-        var speed=SPEED*Math.min(SPEED_MAX,1+score*SPEED_UP);
-        var last=gates[gates.length-1];
-        if(!last||last.x<W-SPACING)addGate(last?last.x+SPACING:W+40);
-        for(var i=gates.length-1;i>=0;i--){
-          var g=gates[i];
-          g.x-=speed*dt;
-          g.el.style.transform='translate3d('+g.x+'px,0,0)';
-          if(g.x<-GATE_W){if(g.el.parentNode)g.el.parentNode.removeChild(g.el);gates.splice(i,1);continue;}
-          if(!g.passed&&g.x+GATE_W<fx-RADIUS){g.passed=true;score++;elScore.textContent=score;}
-          if(fx+RADIUS-3>g.x&&fx-RADIUS+3<g.x+GATE_W&&(y-RADIUS<g.top||y+RADIUS>g.bottom)){place();crash();return;}
+        acc+=passed;
+        while(acc>=STEP){
+          acc-=STEP;
+          if(!step()){crash();return;}
         }
-        if(y+RADIUS>H-GROUND){y=H-GROUND-RADIUS;place();crash();return;}
+        for(var i=0;i<gates.length;i++){
+          gates[i].el.style.transform='translate3d('+gates[i].x.toFixed(1)+'px,0,0)';
+        }
       }
       place();
       if(active())raf=requestAnimationFrame(frame);
@@ -1139,30 +1214,50 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
       W=board.clientWidth;H=board.clientHeight;
       fx=Math.max(70,W*0.24);
       clearGates();
-      score=0;vy=0;y=H*0.45;
+      score=0;vy=0;acc=0;y=H*0.45;
       elScore.textContent='0';
       elStart.hidden=true;elEnd.hidden=true;elHint.hidden=false;
       board.classList.remove('crashed');board.classList.add('playing');
       state='ready';
+      lock(true);
+      /* Spielfeld ganz ins Bild holen, sofort und ohne Gleiten. */
+      var r=board.getBoundingClientRect(),vh=window.innerHeight;
+      if(r.top<8||r.bottom>vh-8){
+        var to=window.pageYOffset+r.top-Math.max(8,(vh-r.height)/2);
+        try{window.scrollTo({top:to,behavior:'instant'});}catch(e){window.scrollTo(0,to);}
+      }
       lastT=performance.now();
       place();
       raf=requestAnimationFrame(frame);
     };
 
     var flap=function(){
-      if(state==='ready'){state='play';elHint.hidden=true;}
+      if(state==='ready'){state='play';elHint.hidden=true;acc=0;lastT=performance.now();}
       if(state==='play')vy=FLAP;
     };
 
-    board.addEventListener('pointerdown',function(e){
+    /* Während des Flugs zählt ein Tipp irgendwo auf dem Bildschirm, nicht
+       nur auf dem Spielfeld. Knöpfe und Links bleiben bedienbar. */
+    var DOWN=window.PointerEvent?'pointerdown':('ontouchstart' in window?'touchstart':'mousedown');
+    document.addEventListener(DOWN,function(e){
       if(!active())return;
-      e.preventDefault();flap();
-    });
+      var t=e.target;
+      if(t&&t.closest&&t.closest('button,a,input,select,textarea'))return;
+      if(e.cancelable)e.preventDefault();
+      flap();
+    },{passive:false});
+    /* Kein Scrollen, Ziehen oder Zoomen der Seite, solange geflogen wird. */
+    var hold=function(e){if(locked&&e.cancelable)e.preventDefault();};
+    document.addEventListener('touchmove',hold,{passive:false});
+    document.addEventListener('gesturestart',hold,{passive:false});
+    document.addEventListener('dblclick',hold,{passive:false});
+    document.addEventListener('contextmenu',hold,{passive:false});
     document.addEventListener('keydown',function(e){
       if(!active()||e.repeat)return;
       if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){e.preventDefault();flap();}
     });
-    document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='play')crash();});
+    document.addEventListener('visibilitychange',function(){if(document.hidden&&active())crash();});
+    window.addEventListener('pagehide',function(){lock(false);});
     window.addEventListener('resize',function(){if(active())W=board.clientWidth;});
 
     /* Ruhebild vor dem ersten Start. */
@@ -1219,6 +1314,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
     var json=function(o){return {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)};};
     var play=function(){
       spielId=null;
+      wakeAudio();
       start();
       ask(json({aktion:'start'}),function(res){if(res&&res.ok&&res.data&&res.data.spiel)spielId=res.data.spiel;});
     };
