@@ -1160,8 +1160,18 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
       });
     };
 
-    elStartBtn.addEventListener('click',start);
-    elAgain.addEventListener('click',start);
+    /* Beim Spielstart ein Ticket holen; nur damit zählt das Ergebnis
+       für die gemeinsame Liste. */
+    var spielId=null;
+    var json=function(o){return {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)};};
+    var play=function(){
+      spielId=null;
+      start();
+      ask(json({aktion:'start'}),function(res){if(res&&res.ok&&res.data&&res.data.spiel)spielId=res.data.spiel;});
+    };
+
+    elStartBtn.addEventListener('click',play);
+    elAgain.addEventListener('click',play);
     elForm.addEventListener('submit',function(ev){
       ev.preventDefault();
       if(elSend.disabled)return;
@@ -1172,7 +1182,9 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
       all.push({name:name,score:punkte,_id:id,t:Date.now()});
       saveScores(all);
       elSend.disabled=true;
-      ask({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,punkte:punkte})},function(res){
+      var ticket=spielId;spielId=null;
+      var send=ticket?function(done){ask(json({spiel:ticket,name:name,punkte:punkte}),done);}:function(done){done(null);};
+      send(function(res){
         elSend.disabled=false;
         if(res&&res.ok&&res.data&&res.data.liste){
           paint(res.data.liste,res.data.id);

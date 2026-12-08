@@ -1,8 +1,13 @@
 // Gemeinsame Bestenliste der Hexenjagd.
 //
 //   GET  /api/bestenliste  -> { liste: [{ id, name, punkte }] }  (beste zehn)
-//   POST /api/bestenliste  <- { name, punkte }
-//                          -> { ok, id, platz, liste }
+//   POST /api/bestenliste  <- { aktion: "start" }          -> { spiel }
+//   POST /api/bestenliste  <- { spiel, name, punkte }      -> { ok, id, platz, liste }
+//
+// Ein Ergebnis zählt nur mit einem Spiel-Ticket: Der Server gibt es beim
+// Spielstart aus, es gilt einmal und erst nach Ablauf der Spielzeit. So lässt
+// sich die Liste nicht mit einem einzelnen Aufruf füllen. Fälschungssicher ist
+// das nicht, das Spiel läuft im Browser.
 //
 // Gespeichert werden nur Name, Punkte und Zeitpunkt, keine IP-Adresse.
 // Die Datenbank (D1, Bindung DB) legt scripts/d1-einrichten.mjs an.
@@ -10,6 +15,9 @@ import { nameBereinigen, punktePruefen } from '../../lib/bestenliste.mjs';
 
 const PRO_MINUTE = 20;
 const PRO_TAG = 600;
+const STARTS_PRO_MINUTE = 60;
+const SPIELZEIT_MS = 28000; // 30 Sekunden Spiel, etwas Luft für die Laufzeit der Anfrage
+const TICKET_GILT_MS = 30 * 60000;
 const BEHALTEN = 200;
 
 const KOPF = {
@@ -34,6 +42,9 @@ async function vorbereiten(db) {
       fenster TEXT PRIMARY KEY,
       anzahl INTEGER NOT NULL,
       bis INTEGER NOT NULL)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS spiele (
+      id TEXT PRIMARY KEY,
+      start INTEGER NOT NULL)`),
   ]);
   bereit = true;
 }
@@ -66,13 +77,11 @@ export async function onRequestGet({ env }) {
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return antwort({ fehler: 'Bestenliste ist nicht eingerichtet.' }, 503);
 
-  // Nur Einträge von der eigenen Seite annehmen.
-  const herkunft = request.headers.get('Origin');
-  if (herkunft) {
-    let gleich = false;
-    try { gleich = new URL(herkunft).host === new URL(request.url).host; } catch (e) { /* ungültig */ }
-    if (!gleich) return antwort({ fehler: 'Nicht erlaubt.' }, 403);
-  }
+  // Nur Einträge von der eigenen Seite annehmen. Browser schicken bei POST
+  // immer eine Herkunft mit; fehlt sie, kommt die Anfrage nicht von der Seite.
+  let gleich = false;
+  try { gleich = new URL(request.headers.get('Origin')).host === new URL(request.url).host; } catch (e) { /* fehlt oder ungültig */ }
+  if (!gleich) return antwort({ fehler: 'Nicht erlaubt.' }, 403);
 
   const text = await request.text();
   if (text.length > 300) return antwort({ fehler: 'Anfrage zu groß.' }, 413);
@@ -80,16 +89,45 @@ export async function onRequestPost({ request, env }) {
   try { daten = JSON.parse(text); } catch (e) { return antwort({ fehler: 'Ungültige Anfrage.' }, 400); }
   if (!daten || typeof daten !== 'object') return antwort({ fehler: 'Ungültige Anfrage.' }, 400);
 
+  const jetzt = Date.now();
+  const iso = new Date(jetzt).toISOString();
+
+  if (daten.aktion === 'start') {
+    try {
+      const db = env.DB;
+      await vorbereiten(db);
+      const starts = await zaehlen(db, 's:' + iso.slice(0, 16), jetzt + 120000);
+      if (starts > STARTS_PRO_MINUTE) return antwort({ fehler: 'Gerade zu viele Spiele.' }, 429);
+      const spiel = crypto.randomUUID();
+      await db.batch([
+        db.prepare('INSERT INTO spiele (id, start) VALUES (?1, ?2)').bind(spiel, jetzt),
+        db.prepare('DELETE FROM spiele WHERE start < ?1').bind(jetzt - TICKET_GILT_MS),
+      ]);
+      return antwort({ spiel });
+    } catch (e) {
+      console.error('bestenliste start', e);
+      return antwort({ fehler: 'Bestenliste gerade nicht erreichbar.' }, 500);
+    }
+  }
+
   const punkte = punktePruefen(daten.punkte);
   if (punkte === null) return antwort({ fehler: 'Ungültige Punktzahl.' }, 400);
+  if (typeof daten.spiel !== 'string' || daten.spiel.length > 40) return antwort({ fehler: 'Spiel fehlt.' }, 400);
   const name = nameBereinigen(daten.name);
 
   try {
     const db = env.DB;
     await vorbereiten(db);
 
-    const jetzt = Date.now();
-    const iso = new Date(jetzt).toISOString();
+    // Ticket einlösen: gilt einmal und erst, wenn die Spielzeit um ist.
+    const ticket = await db.prepare('SELECT start FROM spiele WHERE id = ?1').bind(daten.spiel).first();
+    if (!ticket || jetzt - ticket.start > TICKET_GILT_MS) {
+      return antwort({ fehler: 'Dieses Spiel ist abgelaufen.' }, 409);
+    }
+    if (jetzt - ticket.start < SPIELZEIT_MS) return antwort({ fehler: 'Das Spiel läuft noch.' }, 409);
+    const geloest = await db.prepare('DELETE FROM spiele WHERE id = ?1 RETURNING id').bind(daten.spiel).first();
+    if (!geloest) return antwort({ fehler: 'Dieses Spiel ist abgelaufen.' }, 409);
+
     const minute = await zaehlen(db, 'm:' + iso.slice(0, 16), jetzt + 120000);
     const tag = await zaehlen(db, 't:' + iso.slice(0, 10), jetzt + 2 * 86400000);
     if (minute > PRO_MINUTE || tag > PRO_TAG) {
