@@ -761,42 +761,41 @@ html.flying .luger{display:none}
   .luger{width:72px}
 }
 
-/* ---------- Faktenkarte: überlappt den Hero, mit Tiefe ---------- */
-.hero{padding-bottom:calc(clamp(56px,7vw,96px) + 84px)}
-.facts{position:relative;z-index:4;margin-top:-84px}
+/* ---------- Faktenkarte: ruhig, ragt leicht in den Hero ---------- */
+.hero{padding-bottom:calc(clamp(56px,7vw,96px) + 72px)}
+.facts{position:relative;z-index:4;margin-top:-72px}
 .facts .wrap{padding-top:0}
-.fakten-halter{perspective:1400px}
-.fakten{--rx:0deg;--ry:0deg;--gx:50%;--gy:0%;position:relative;overflow:hidden;border:1px solid rgba(92,58,34,.28);border-radius:22px;
-  background:radial-gradient(120% 140% at var(--gx) var(--gy),rgba(255,255,255,.7),rgba(255,255,255,0) 55%),linear-gradient(180deg,#F7EDD3 0%,#EBDDB9 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -3px 0 rgba(92,58,34,.16),0 2px 3px rgba(31,23,18,.14),0 16px 26px -14px rgba(31,23,18,.45),0 54px 80px -40px rgba(31,23,18,.7);
-  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s var(--ease-out)}
-.fakten::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,var(--yellow) 22px 44px);box-shadow:0 1px 0 rgba(31,23,18,.25)}
-.fakten .fact{position:relative;padding:clamp(30px,3vw,44px) clamp(18px,2.2vw,32px) clamp(24px,2.6vw,36px);border-left:0;transition:translate .45s var(--ease-out),background .45s}
-.fakten .fact:first-child{padding-left:clamp(18px,2.2vw,32px)}
-.fakten .fact+.fact::before{content:"";position:absolute;left:0;top:18%;bottom:14%;width:1px;background:linear-gradient(180deg,rgba(92,58,34,0),rgba(92,58,34,.34) 30%,rgba(92,58,34,.34) 70%,rgba(92,58,34,0));box-shadow:1px 0 0 rgba(255,255,255,.6)}
-.fakten .fact:hover{translate:0 -4px;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0))}
-.f-siegel{display:grid;place-items:center;width:68px;height:68px;margin-bottom:20px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFD766,var(--yellow) 58%,#D99A10);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 6px rgba(120,70,0,.3),0 0 0 2px var(--ink),0 10px 16px -8px rgba(31,23,18,.7);transition:rotate .5s var(--ease-out),scale .5s var(--ease-out)}
-.f-siegel .f-bild{width:40px;height:40px;margin:0}
-.fact:hover .f-siegel{rotate:-8deg;scale:1.07}
-.fact:hover .f-bild{rotate:none;scale:none}
-.f-bild path.rot{stroke:var(--red-deep)}
-.fakten .fact b{color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.fakten .fact span{color:#4A3826}
+.fakten{border:1px solid rgba(31,23,18,.08);border-radius:20px;background:#FBFAF6;box-shadow:0 1px 2px rgba(31,23,18,.06),0 12px 24px -12px rgba(31,23,18,.18),0 40px 70px -36px rgba(31,23,18,.45)}
+.fakten .fact{padding:clamp(26px,2.8vw,40px) clamp(20px,2.4vw,34px);border-left:1px solid rgba(31,23,18,.1)}
+.fakten .fact:first-child{padding-left:clamp(20px,2.4vw,34px);border-left:0}
+.f-siegel{display:block}
+.f-bild{width:46px;height:46px;margin-bottom:20px}
 @media (max-width:960px){
   .hero{padding-bottom:calc(64px + 56px)}
   .facts{margin-top:-56px}
-  .fakten .fact+.fact::before{display:none}
-  .fakten .fact:nth-child(even)::before{display:block}
-  .fakten .fact:nth-child(n+3){border-top:1px solid rgba(92,58,34,.22)}
-  .f-siegel{width:56px;height:56px;margin-bottom:16px}
-  .f-siegel .f-bild{width:33px;height:33px}
+  .fakten .fact:nth-child(odd){padding-left:clamp(20px,2.4vw,34px)}
+  .f-bild{width:40px;height:40px;margin-bottom:14px}
 }
 @media (max-width:760px){
   .hero{padding-bottom:calc(56px + 48px)}
   .facts{margin-top:-48px}
-  .facts .wrap{padding-top:0}
+  .fakten .fact{padding-left:18px;padding-right:14px}
+  .fakten .fact:first-child,.fakten .fact:nth-child(odd){padding-left:18px}
+  .fakten .fact b{font-size:1.3125rem}
 }
-@media (prefers-reduced-motion:reduce){.fakten{transition:none;transform:none}}
+
+/* ---------- Menü als Glas ---------- */
+.nav{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(246,244,238,.44));-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(31,23,18,.08),0 18px 40px -18px rgba(31,23,18,.45)}
+.menu a:hover{background:rgba(31,23,18,.09)}
+.brand small{color:#3A3029}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav{background:rgba(248,248,246,.94)}}
+@media (prefers-reduced-transparency:reduce){.nav{background:rgba(248,248,246,.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ---------- Hero: mehr Ruhe ---------- */
+.hero{animation:none}
+@media (min-width:961px){.hero{--tx:72%!important;--ty:40%!important}}
+.hero h1 .sq{display:none}
+.hero-suche svg{animation:none}
 </style>
 </head>
 <body>
