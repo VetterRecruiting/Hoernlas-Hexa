@@ -814,6 +814,28 @@ html.flying .luger{display:none}
   .hero .actions .btn--line{padding:4px 16px}
 }
 .hero-suche strong{color:var(--yellow);font-weight:800}
+
+/* ---------- Hero geteilt: Text auf hellem Grund, Foto unverdeckt im Rahmen ---------- */
+.hero.hell{display:block;margin:0;border-radius:0;min-height:0;overflow:visible;padding:clamp(176px,15vw,208px) 0 clamp(48px,6vw,80px);animation:none}
+.hero.hell::before,.hero.hell::after{content:none}
+.hero.hell .wimpel{color:var(--ink)}
+.hero.hell .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(32px,4vw,64px);align-items:center}
+.hero.hell .hero-grid>div{max-width:none}
+.hero.hell h1{font-size:clamp(2.75rem,4.7vw,4.5rem);text-shadow:none}
+.hero.hell .sub{max-width:42ch;color:var(--muted);text-shadow:none}
+.hero-foto{position:relative;margin:0}
+.hero-foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:58% 40%;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.hero.hell .hero-suche{padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--muted)}
+.hero.hell .hero-suche svg{color:var(--red)}
+.hero.hell .hero-suche strong{color:var(--red)}
+.facts{margin-top:0}
+@media (max-width:960px){
+  .hero.hell{padding:150px 0 40px}
+  .hero.hell .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero.hell .hero-foto{order:-1}
+  .hero-foto img{aspect-ratio:3/2;object-position:50% 40%}
+  .facts{margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -875,10 +897,8 @@ html.flying .luger{display:none}
 <main>
 <!-- HERO -->
 <a id="top"></a>
-<section class="hero dark" id="hero">
+<section class="hero hell" id="hero">
   <div class="wimpel" aria-hidden="true"></div>
-  <svg class="korn" aria-hidden="true"><filter id="kornfilter"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#kornfilter)"/></svg>
-  <img class="hero-bg" src="images/hero-wiese.webp" alt="Die Hörnles Hexa in Maske und Häs auf einer Wiese vor Bäumen" width="2000" height="1333" fetchpriority="high">
   <div class="wrap hero-grid">
     <div>
       <h1>Überm Hörnle<br>fliegen wir <em>wieder.</em></h1>
@@ -889,6 +909,7 @@ html.flying .luger{display:none}
       </div>
       <p class="hero-suche"><svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg><span>Auf dieser Seite haben sich <strong>5</strong> Hexa versteckt. Findest du alle?</span></p>
     </div>
+    <figure class="hero-foto"><img src="images/hero-wiese.webp" alt="Die Hörnles Hexa in Maske und Häs auf einer Wiese vor Bäumen" width="2000" height="1333" fetchpriority="high"></figure>
   </div>
 </section>
 
