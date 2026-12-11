@@ -598,9 +598,12 @@ footer{position:relative;overflow:hidden;padding-top:clamp(120px,12vw,160px)}
 .fund p{color:var(--on-dark)!important;max-width:52ch}
 .fund p b{color:var(--yellow);font-variant-numeric:tabular-nums;white-space:nowrap}
 .gross{margin:clamp(32px,5vw,64px) 0 .06em;font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,15.6vw,15.5rem);line-height:.8;white-space:nowrap;text-align:center;color:var(--wood-2)!important;user-select:none;-webkit-user-select:none}
-.gross span{display:inline-block;transition:translate .5s var(--ease-out),rotate .5s var(--ease-out),color .3s}
-.gross span:hover{translate:0 -.09em;rotate:-6deg;color:var(--yellow)}
-.foot-bottom{margin-top:0}
+/* Der äußere Buchstabe bleibt als Trefferfläche stehen, bewegt wird nur der innere.
+   Sonst rutscht er unter dem Zeiger weg (Zittern) und legt sich über die Links darunter. */
+.gross span{display:inline-block}
+.gross span i{display:inline-block;font-style:normal;pointer-events:none;transition:translate .5s var(--ease-out),rotate .5s var(--ease-out),color .3s}
+.gross span:hover i{translate:0 -.09em;rotate:-6deg;color:var(--yellow)}
+.foot-bottom{margin-top:0;position:relative;z-index:1}
 
 @media (max-width:960px){
   .trio>div:nth-child(n){margin-top:0}
@@ -897,7 +900,7 @@ html.flying .luger{display:none}
       <div class="fact"><span class="f-siegel"><svg class="f-bild" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 14C20 22 36 22 50 14"/><path class="rot" d="M12 18l5 13 5-11z"/><path d="M24 21l4 14 5-14z"/><path class="rot" d="M36 20l5 12 4-14z"/><path d="M14 46h28M20 41v5M36 41v5"/></svg></span><b>2014</b><span>gegründet am 21. Februar</span></div>
       <div class="fact"><span class="f-siegel"><svg class="f-bild" viewBox="0 0 56 56" aria-hidden="true"><path d="M5 48h46"/><path d="M10 48V32l8-7 8 7v16"/><path d="M30 48V20l6-9 6 9v28"/><path class="rot" d="M36 11V4M33 6.500h6"/><path d="M34 30h4v6h-4zM16 38h4v10h-4z"/></svg></span><b>Simmozheim</b><span>unser Dorf am Schwarzwald</span></div>
       <div class="fact"><span class="f-siegel"><svg class="f-bild" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 46l22-22 6 6-22 22H8z"/><path class="rot" d="M30 24L44 6c4 4 6 10 4 16L36 30"/><path d="M40 44c3-4 8-3 9 1s-4 6-6 3"/></svg></span><b>Handgeschnitzt</b><span>die Maske kommt aus Altensteig</span></div>
-      <div class="fact"><span class="f-siegel"><svg class="f-bild" viewBox="0 0 56 56" aria-hidden="true"><path d="M3 48h50"/><path d="M6 48c9-3 13-17 20-23 4-3 8-3 12 2 5 6 7 18 13 21"/><path class="rot" d="M27 25c-1-6 1-11 6-13-1 5 0 9 3 13"/><path d="M12 48v-5M10 44l2-5 2 5zM44 48v-4M42 45l2-4 2 4z"/></svg></span><b>Das Hörnle</b><span>Simmozheims höchster Berg</span></div>
+      <div class="fact"><span class="f-siegel"><svg class="f-bild" viewBox="0 0 56 56" aria-hidden="true"><path d="M3 48h50"/><path d="M6 48c9-3 13-17 20-23 4-3 8-3 12 2 5 6 7 18 13 21"/><path class="rot" d="M31 23v-4M27 20l4-8 4 8z"/><path d="M12 48v-5M10 44l2-5 2 5zM44 48v-4M42 45l2-4 2 4z"/></svg></span><b>Das Hörnle</b><span>Simmozheims höchster Berg</span></div>
     </div>
     </div>
   </div>
@@ -1003,7 +1006,7 @@ html.flying .luger{display:none}
             <path class="s duenn" d="M80 154C90 142 98 135 108 133C120 135 127 143 136 154"/>
             <path class="s" d="M4 166H196"/>
             <path class="s" d="M8 166C36 160 52 120 74 96C86 82 98 76 108 76C122 76 134 86 146 102C162 124 172 158 192 166"/>
-            <path class="s" d="M100 77C97 62 102 50 114 44C110 55 112 66 117 78"/>
+            <path class="s" d="M108 76V64M99 67L108 51L117 67ZM102 55L108 41L114 55Z"/>
             <path class="s" d="M30 166V154M24 157L30 144L36 157Z"/>
             <path class="s" d="M168 166V156M163 158L168 147L173 158Z"/>
             <svg class="f" x="132" y="8" width="52" height="46" viewBox="0 -16 96 84" style="color:var(--red-deep)"><use href="#hexe"/></svg>

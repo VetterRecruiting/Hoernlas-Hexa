@@ -274,7 +274,9 @@
     text.split('').forEach(function (z) {
       if (z === ' ') { gross.appendChild(document.createTextNode(' ')); return; }
       var s = document.createElement('span');
-      s.textContent = z;
+      var i = document.createElement('i');
+      i.textContent = z;
+      s.appendChild(i);
       gross.appendChild(s);
     });
   }
