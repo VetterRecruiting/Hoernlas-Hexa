@@ -485,13 +485,13 @@
       '<g class="l-hand" fill="#C98A4B" stroke="#1F1712" stroke-width="3" stroke-linejoin="round"><rect x="130" y="172" width="56" height="14" rx="7"/><rect x="122" y="186" width="64" height="15" rx="7.5"/><rect x="120" y="201" width="66" height="15" rx="7.5"/><path fill="#8C8C88" d="M148 168H190V220H148Z"/></g>' +
       '</svg>';
     document.body.appendChild(luger);
-    var lLetzt = window.scrollY, lWeg = 0, lNaechst = 700 + Math.random() * 500, lBei = null, lLinks = Math.random() < 0.5, lTick = false;
+    var lLetzt = window.scrollY, lWeg = 0, lNaechst = (700 + Math.random() * 500) * (window.innerWidth < 760 ? 2.2 : 1), lBei = null, lLinks = Math.random() < 0.5, lTick = false;
     var lugen = function () {
       lTick = false;
       var y = window.scrollY, d = Math.abs(y - lLetzt);
       lLetzt = y;
       if (lBei !== null) {
-        if (Math.abs(y - lBei) > 360) { luger.classList.remove('da'); lBei = null; lWeg = 0; }
+        if (Math.abs(y - lBei) > (window.innerWidth < 760 ? 240 : 360)) { luger.classList.remove('da'); lBei = null; lWeg = 0; }
         return;
       }
       lWeg += d;
@@ -504,9 +504,28 @@
       void luger.offsetWidth;
       luger.classList.add('da');
       lBei = y;
-      lNaechst = 1100 + Math.random() * 1000;
+      lNaechst = (1100 + Math.random() * 1000) * (window.innerWidth < 760 ? 2.2 : 1);
     };
     window.addEventListener('scroll', function () { if (!lTick) { lTick = true; requestAnimationFrame(lugen); } }, { passive: true });
+  }
+
+  /* ---------- Faktenkarte: neigt sich leicht zur Maus ---------- */
+  var fakten = $('fakten');
+  if (fakten && !reduce && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    fakten.addEventListener('pointermove', function (e) {
+      var r = fakten.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      fakten.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg');
+      fakten.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
+      fakten.style.setProperty('--gx', (x * 100).toFixed(0) + '%');
+      fakten.style.setProperty('--gy', (y * 100).toFixed(0) + '%');
+    });
+    fakten.addEventListener('pointerleave', function () {
+      fakten.style.setProperty('--rx', '0deg');
+      fakten.style.setProperty('--ry', '0deg');
+      fakten.style.setProperty('--gx', '50%');
+      fakten.style.setProperty('--gy', '0%');
+    });
   }
 
   /* ---------- Termine: was war, was kommt, wie lange noch ---------- */
