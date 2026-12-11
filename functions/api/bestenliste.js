@@ -1,8 +1,9 @@
 // Gemeinsame Bestenliste des Hexenflugs.
 //
-//   GET  /api/bestenliste  -> { liste: [{ id, name, punkte }] }  (beste zehn)
+//   GET  /api/bestenliste        -> { liste: [{ id, name, punkte }], ab, mehr }  (beste zehn)
+//   GET  /api/bestenliste?ab=10  -> die nächsten zehn ab Platz 11 usw.; mehr = es gibt noch weitere
 //   POST /api/bestenliste  <- { aktion: "start" }          -> { spiel }
-//   POST /api/bestenliste  <- { spiel, name, punkte }      -> { ok, id, platz, liste }
+//   POST /api/bestenliste  <- { spiel, name, punkte }      -> { ok, id, platz, liste, mehr }
 //
 // Ein Ergebnis zählt nur mit einem Spiel-Ticket: Der Server gibt es beim
 // Spielstart aus, es gilt einmal, und die Punktzahl muss zur vergangenen
@@ -19,6 +20,7 @@ const PRO_TAG = 600;
 const STARTS_PRO_MINUTE = 60;
 const TICKET_GILT_MS = 30 * 60000;
 const BEHALTEN = 200;
+const SEITE = 10;
 
 const KOPF = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -51,8 +53,12 @@ async function vorbereiten(db) {
   bereit = true;
 }
 
-const besteZehn = (db) =>
-  db.prepare('SELECT id, name, punkte FROM flug ORDER BY punkte DESC, zeit ASC, id ASC LIMIT 10');
+// Eine Seite der Liste ab Platz ab + 1. Es wird ein Eintrag mehr gelesen als
+// gezeigt: Daran erkennt die Seite, ob es noch weitere gibt.
+const seite = (db, ab = 0) =>
+  db.prepare('SELECT id, name, punkte FROM flug ORDER BY punkte DESC, zeit ASC, id ASC LIMIT ?1 OFFSET ?2')
+    .bind(SEITE + 1, ab);
+const alsSeite = (zeilen, ab = 0) => ({ liste: zeilen.slice(0, SEITE), ab, mehr: zeilen.length > SEITE });
 
 // Zählt einen Eintrag im Zeitfenster und liefert den neuen Stand.
 async function zaehlen(db, fenster, bis) {
@@ -64,12 +70,14 @@ async function zaehlen(db, fenster, bis) {
   return zeile ? zeile.anzahl : 1;
 }
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ env, request }) {
   if (!env.DB) return antwort({ fehler: 'Bestenliste ist nicht eingerichtet.' }, 503);
   try {
     await vorbereiten(env.DB);
-    const { results } = await besteZehn(env.DB).all();
-    return antwort({ liste: results });
+    const roh = parseInt(new URL(request.url).searchParams.get('ab'), 10);
+    const ab = Number.isFinite(roh) ? Math.max(0, Math.min(roh, BEHALTEN)) : 0;
+    const { results } = await seite(env.DB, ab).all();
+    return antwort(alsSeite(results, ab));
   } catch (e) {
     console.error('bestenliste lesen', e);
     return antwort({ fehler: 'Bestenliste gerade nicht erreichbar.' }, 500);
@@ -146,14 +154,14 @@ export async function onRequestPost({ request, env }) {
     const [rang, zehn] = await db.batch([
       db.prepare('SELECT COUNT(*) + 1 AS platz FROM flug WHERE punkte > ?1 OR (punkte = ?1 AND zeit < ?2)')
         .bind(punkte, jetzt),
-      besteZehn(db),
+      seite(db),
       // Die Tabelle bleibt klein: nur die besten Einträge bleiben stehen.
       db.prepare(`DELETE FROM flug WHERE id NOT IN (
         SELECT id FROM flug ORDER BY punkte DESC, zeit ASC, id ASC LIMIT ?1)`).bind(BEHALTEN),
       db.prepare('DELETE FROM zaehler WHERE bis < ?1').bind(jetzt),
     ]);
 
-    return antwort({ ok: true, id: neu.id, platz: rang.results[0].platz, liste: zehn.results });
+    return antwort({ ok: true, id: neu.id, platz: rang.results[0].platz, ...alsSeite(zehn.results) });
   } catch (e) {
     console.error('bestenliste schreiben', e);
     return antwort({ fehler: 'Bestenliste gerade nicht erreichbar.' }, 500);

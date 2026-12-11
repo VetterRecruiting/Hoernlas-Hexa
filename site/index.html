@@ -328,6 +328,7 @@ header{transition:opacity .2s,visibility .2s}
 .board-list li.me{color:var(--red)}
 .board-list li.me .rank{color:inherit}
 .board-list .board-empty{display:block;color:var(--muted)}
+.board-more{margin-top:16px}
 .board-note{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem;line-height:1.5}
 .game-nameform button:disabled{opacity:.6;cursor:progress}
 
@@ -1018,7 +1019,9 @@ html.flying .luger{display:none}
             <path class="s" d="M146 70C164 96 166 140 160 184"/>
             <path class="s" d="M152 84C170 112 174 150 170 190"/>
             <path class="s" d="M100 34C66 34 50 62 52 98C54 134 74 166 100 172C126 166 146 134 148 98C150 62 134 34 100 34Z"/>
-            <path class="s" d="M92 37C89 24 95 13 106 9C102 19 105 29 109 36"/>
+            <path class="f" fill="#D49A5A" d="M68 50C66 38 74 30 84 30C94 30 100 38 98 48C96 57 88 62 80 61C73 60 69 56 68 50Z"/>
+            <path class="s" d="M68 50C66 38 74 30 84 30C94 30 100 38 98 48C96 57 88 62 80 61C73 60 69 56 68 50Z"/>
+            <path class="s" d="M75 41C78 37 83 36 88 38"/>
             <path class="s" d="M64 80C74 70 88 72 94 82"/>
             <path class="s" d="M106 82C112 72 126 70 136 80"/>
             <path class="f" fill="#1F1712" d="M70 92C76 85 88 85 92 95C84 99 76 98 70 92ZM108 95C112 85 124 85 130 92C124 98 116 99 108 95Z"/>
@@ -1304,6 +1307,7 @@ html.flying .luger{display:none}
       <div class="board-panel">
         <h3>Bestenliste</h3>
         <ol class="board-list" id="boardList" aria-live="polite"><li class="board-empty">Bestenliste wird geladen.</li></ol>
+        <button type="button" class="btn btn--line btn--sm board-more" id="boardMore" hidden>10 weitere anzeigen</button>
         <p class="board-note" id="boardNote" role="status" hidden></p>
       </div>
     </div>
@@ -1821,7 +1825,11 @@ html.flying .luger{display:none}
 
     var note=function(text){elNote.textContent=text||'';elNote.hidden=!text;};
 
-    var paint=function(rows,highlightId){
+    /* Gezeigt werden zuerst die besten zehn; der Knopf darunter holt je zehn weitere. */
+    var elMore=document.getElementById('boardMore'),shown=[],meId=null;
+    var paint=function(rows,highlightId,more){
+      shown=rows;meId=highlightId==null?null:highlightId;
+      elMore.hidden=!more;elMore.disabled=false;
       if(!rows.length){boardList.innerHTML='<li class="board-empty">Noch keine Einträge - sei die Erste!</li>';return;}
       boardList.innerHTML=rows.map(function(e,i){
         var cls=(highlightId!=null&&e.id===highlightId)?'me':'';
@@ -1842,17 +1850,27 @@ html.flying .luger{display:none}
       var ctl=window.AbortController?new AbortController():null;
       var t=setTimeout(function(){if(ctl)ctl.abort();},6000);
       if(ctl)options.signal=ctl.signal;
-      fetch(API,options).then(function(r){
+      var url=options.url||API;delete options.url;
+      fetch(url,options).then(function(r){
         return r.json().then(function(d){return {ok:r.ok,status:r.status,data:d};});
       }).then(function(res){clearTimeout(t);done(res);},function(){clearTimeout(t);done(null);});
     };
 
     var load=function(){
       ask({headers:{'Accept':'application/json'}},function(res){
-        if(res&&res.ok&&res.data&&res.data.liste){note('');paint(res.data.liste);}
+        if(res&&res.ok&&res.data&&res.data.liste){note('');paint(res.data.liste,null,res.data.mehr);}
         else{renderLocal();note(NUR_HIER);}
       });
     };
+
+    elMore.addEventListener('click',function(){
+      if(elMore.disabled)return;
+      elMore.disabled=true;
+      ask({url:API+'?ab='+shown.length,headers:{'Accept':'application/json'}},function(res){
+        if(res&&res.ok&&res.data&&res.data.liste){paint(shown.concat(res.data.liste),meId,res.data.mehr);}
+        else{elMore.disabled=false;note('Weitere Einträge sind gerade nicht erreichbar.');}
+      });
+    });
 
     /* Beim Spielstart ein Ticket holen; nur damit zählt das Ergebnis
        für die gemeinsame Liste. */
@@ -1882,8 +1900,8 @@ html.flying .luger{display:none}
       send(function(res){
         elSend.disabled=false;
         if(res&&res.ok&&res.data&&res.data.liste){
-          paint(res.data.liste,res.data.id);
-          note(res.data.platz>10?'Dein Ergebnis liegt auf Platz '+res.data.platz+'. Für die Liste braucht es die besten zehn.':'');
+          paint(res.data.liste,res.data.id,res.data.mehr);
+          note(res.data.platz>10?'Dein Ergebnis liegt auf Platz '+res.data.platz+'. Oben stehen die besten zehn, mit dem Knopf darunter kommst du weiter nach unten.':'');
         }else if(res&&res.status===429&&res.data&&res.data.fehler){
           renderLocal(id);note(res.data.fehler);
         }else{
