@@ -697,12 +697,12 @@ footer{position:relative;overflow:hidden;padding-top:clamp(120px,12vw,160px)}
 .luger{position:fixed;right:0;top:40vh;z-index:45;width:clamp(96px,13vw,168px);pointer-events:none;overflow:hidden}
 .luger.links{right:auto;left:0;scale:-1 1}
 .luger svg{display:block;width:100%;height:auto;overflow:visible}
-.luger .l-hand{translate:46px 0;transition:translate .32s var(--ease-out) .28s}
-.luger .l-kopf{translate:150px 0;rotate:10deg;transform-box:fill-box;transform-origin:100% 60%;transition:translate .38s cubic-bezier(.5,0,.9,.4),rotate .38s}
-.luger.da .l-hand{translate:0 0;transition:translate .3s var(--ease-out)}
-.luger.da .l-hand+.l-hand{transition-delay:.09s}
-.luger.da .l-kopf{translate:-12px 0;rotate:0deg;transition:translate .6s cubic-bezier(.3,1.5,.5,1) .26s,rotate .6s cubic-bezier(.3,1.5,.5,1) .26s;animation:kichern .34s ease-in-out .95s 5 alternate}
-.luger.da .l-mund{animation:mundauf .34s ease-in-out .95s 5 alternate;transform-box:fill-box;transform-origin:50% 0}
+.luger .l-hand{translate:46px 0;transition:translate .4s var(--ease-out) .35s}
+.luger .l-kopf{translate:150px 0;rotate:10deg;transform-box:fill-box;transform-origin:100% 60%;transition:translate .5s cubic-bezier(.5,0,.8,.5),rotate .5s}
+.luger.da .l-hand{translate:0 0;transition:translate .42s var(--ease-out)}
+.luger.da .l-hand+.l-hand{transition-delay:.12s}
+.luger.da .l-kopf{translate:-12px 0;rotate:0deg;transition:translate .8s cubic-bezier(.3,1.3,.5,1) .4s,rotate .8s cubic-bezier(.3,1.3,.5,1) .4s;animation:kichern .36s ease-in-out 1.35s 6 alternate}
+.luger.da .l-mund{animation:mundauf .36s ease-in-out 1.35s 6 alternate;transform-box:fill-box;transform-origin:50% 0}
 @keyframes kichern{to{translate:-15px -5px;rotate:-3deg}}
 @keyframes mundauf{to{scale:1 1.3}}
 html.flying .luger{display:none}
@@ -758,7 +758,7 @@ html.flying .luger{display:none}
   .trio>div:nth-child(1){rotate:-.8deg}
   .trio>div:nth-child(2){rotate:.7deg;margin-top:0}
   .trio>div:nth-child(3){rotate:-.5deg;margin-top:0}
-  .luger{width:72px}
+  .luger{width:92px}
 }
 
 /* ---------- Faktenkarte: ruhig, ragt leicht in den Hero ---------- */

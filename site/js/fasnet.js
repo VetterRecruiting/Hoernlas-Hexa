@@ -485,28 +485,43 @@
       '<g class="l-hand" fill="#C98A4B" stroke="#1F1712" stroke-width="3" stroke-linejoin="round"><rect x="130" y="172" width="56" height="14" rx="7"/><rect x="122" y="186" width="64" height="15" rx="7.5"/><rect x="120" y="201" width="66" height="15" rx="7.5"/><path fill="#8C8C88" d="M148 168H190V220H148Z"/></g>' +
       '</svg>';
     document.body.appendChild(luger);
-    var lLetzt = window.scrollY, lWeg = 0, lNaechst = (700 + Math.random() * 500) * (window.innerWidth < 760 ? 2.2 : 1), lBei = null, lLinks = Math.random() < 0.5, lTick = false;
-    var lugen = function () {
-      lTick = false;
-      var y = window.scrollY, d = Math.abs(y - lLetzt);
-      lLetzt = y;
-      if (lBei !== null) {
-        if (Math.abs(y - lBei) > (window.innerWidth < 760 ? 240 : 360)) { luger.classList.remove('da'); lBei = null; lWeg = 0; }
-        return;
-      }
-      lWeg += d;
+    // Ablauf nach Zeit, nicht nach Scrollweg: Die Hexe kommt erst, wenn das
+    // Scrollen kurz zur Ruhe kommt, bleibt dann eine feste Mindestzeit und
+    // geht erst danach beim Weiterscrollen (oder von selbst).
+    var MOBIL = function () { return window.innerWidth < 760; };
+    var lLetzt = window.scrollY, lWeg = 0, lNaechst = (700 + Math.random() * 500) * (MOBIL() ? 1.5 : 1);
+    var lBei = null, lSeit = 0, lLinks = Math.random() < 0.5, lRuhe = 0, lEnde = 0;
+    var lWeg0 = function () {
+      luger.classList.remove('da');
+      lBei = null; lWeg = 0;
+      clearTimeout(lEnde);
+    };
+    var lZeigen = function () {
+      var y = window.scrollY;
       var ende = document.documentElement.scrollHeight - window.innerHeight * 1.4;
-      if (lWeg < lNaechst || y < window.innerHeight * 0.7 || y > ende) return;
-      if (document.documentElement.classList.contains('flying')) return;
+      if (lBei !== null || lWeg < lNaechst || y < window.innerHeight * 0.7 || y > ende) return;
+      if (document.documentElement.classList.contains('flying') || document.documentElement.classList.contains('menu-open')) return;
       lLinks = !lLinks;
       luger.classList.toggle('links', lLinks);
-      luger.style.top = (20 + Math.random() * 42).toFixed(0) + 'vh';
+      luger.style.top = (24 + Math.random() * 36).toFixed(0) + 'vh';
       void luger.offsetWidth;
       luger.classList.add('da');
-      lBei = y;
-      lNaechst = (1100 + Math.random() * 1000) * (window.innerWidth < 760 ? 2.2 : 1);
+      lBei = y; lSeit = Date.now();
+      lNaechst = (1300 + Math.random() * 1100) * (MOBIL() ? 1.5 : 1);
+      clearTimeout(lEnde);
+      lEnde = setTimeout(lWeg0, 6500);
     };
-    window.addEventListener('scroll', function () { if (!lTick) { lTick = true; requestAnimationFrame(lugen); } }, { passive: true });
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (lBei === null) {
+        lWeg += Math.abs(y - lLetzt);
+        clearTimeout(lRuhe);
+        lRuhe = setTimeout(lZeigen, 180);
+      } else if (Date.now() - lSeit > 2600 && Math.abs(y - lBei) > 140) {
+        lWeg0();
+      }
+      lLetzt = y;
+    }, { passive: true });
   }
 
   /* ---------- Termine: was war, was kommt, wie lange noch ---------- */
