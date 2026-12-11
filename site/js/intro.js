@@ -8,7 +8,7 @@
 // Zum Prüfen:  ?intro=immer        Flug bei jedem Laden
 //              ?introbild=3.2      Standbild bei Sekunde 3,2 (bleibt stehen)
 
-const DAUER = 7.4; // Sekunden für den ganzen Flug
+const DAUER = 7.6; // Sekunden für den ganzen Flug
 
 let laeuft = false;
 
@@ -17,15 +17,15 @@ const STIL = `
 .auftritt .gespann{position:absolute;left:0;top:0;display:flex;align-items:center;will-change:transform}
 .auftritt .fahne{position:relative;display:flex;flex:none;height:var(--h)}
 .auftritt .streifen{flex:none;height:100%;overflow:hidden;animation:auftrittWelle 1.15s ease-in-out infinite alternate}
-.auftritt .tuch{display:flex;align-items:center;gap:calc(var(--h)*.2);height:var(--h);padding:0 calc(var(--h)*.34) 0 calc(var(--h)*.78);box-sizing:border-box;white-space:nowrap;
+.auftritt .tuch{display:flex;align-items:center;gap:calc(var(--h)*.2);height:var(--h);padding:0 calc(var(--h)*.78) 0 calc(var(--h)*.34);box-sizing:border-box;white-space:nowrap;
   background:linear-gradient(180deg,#FBF5E2,#EFE4C4);border-top:calc(var(--h)*.05) solid #96190F;border-bottom:calc(var(--h)*.05) solid #96190F;
-  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,calc(var(--h)*.46) 50%)}
+  clip-path:polygon(0 0,100% 0,calc(100% - var(--h)*.46) 50%,100% 100%,0 100%)}
 .auftritt .tuch img{flex:none;width:calc(var(--h)*.74);height:calc(var(--h)*.74);border-radius:50%}
 .auftritt .tuch b{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;font-size:calc(var(--h)*.56);line-height:1;color:#1F1712}
 .auftritt .tuch i{font-family:"Grenze Gotisch",Georgia,serif;font-style:normal;font-weight:700;font-size:calc(var(--h)*.42);line-height:1;color:#C4281B}
-.auftritt .seile{flex:none;width:calc(var(--h)*.95);height:var(--h);overflow:visible;margin-right:calc(var(--h)*-.34)}
+.auftritt .seile{flex:none;width:calc(var(--h)*.95);height:var(--h);overflow:visible;margin-left:calc(var(--h)*-.34);scale:-1 1}
 .auftritt .seile path{fill:none;stroke:#E9D7B0;stroke-width:3;stroke-linecap:round}
-.auftritt .hexe{flex:none;width:calc(var(--h)*3.7);height:auto;overflow:visible;filter:drop-shadow(0 14px 12px rgba(20,13,9,.4));animation:auftrittWippen 1.5s ease-in-out infinite alternate;transform-origin:30% 70%}
+.auftritt .hexe{flex:none;width:calc(var(--h)*3.7);height:auto;overflow:visible;scale:-1 1;filter:drop-shadow(0 14px 12px rgba(20,13,9,.4));animation:auftrittWippen 1.5s ease-in-out infinite alternate;transform-origin:30% 70%}
 .auftritt .haar{animation:auftrittHaar .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 40%}
 .auftritt .bein{animation:auftrittBein .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:60% 0}
 .auftritt .bein + .bein{animation-delay:-.45s}
@@ -96,8 +96,7 @@ const HEXE = `
   </g>
 </svg>`;
 
-function bauen() {
-  const hoehe = Math.max(36, Math.min(118, window.innerWidth * 0.085));
+function bauen(hoehe) {
   const buehne = document.createElement('div');
   buehne.className = 'auftritt';
   buehne.setAttribute('aria-hidden', 'true');
@@ -127,23 +126,22 @@ function bauen() {
   const hub = hoehe * 0.13;
   let html = '';
   for (let i = 0; i < anzahl; i++) {
-    const t = (anzahl - 1 - i) / anzahl; // 0 am Seil, 1 am freien Ende
+    const t = i / anzahl; // 0 am Seil, 1 am freien Ende
     const a = (0.6 + t * hub).toFixed(2); // am Seil ruhig, zum Ende hin stärker
     const b = Math.min(sb, breite - i * sb);
     html += '<div class="streifen" style="width:' + b + 'px;--a:' + a + 'px;animation-delay:' + (-t * 3.4).toFixed(3) + 's">' +
       '<div style="width:' + breite + 'px;transform:translateX(' + (-i * sb) + 'px)">' + tuch + '</div></div>';
   }
   fahne.innerHTML = html;
-  gespann.appendChild(fahne);
+  const hexe = document.createElement('div');
+  hexe.innerHTML = HEXE;
+  gespann.appendChild(hexe.firstElementChild);
 
   const seile = document.createElement('div');
   seile.innerHTML = '<svg class="seile" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
     '<path d="M0 6C40 12 76 50 138 72" vector-effect="non-scaling-stroke"/><path d="M0 94C40 94 84 84 138 72" vector-effect="non-scaling-stroke"/></svg>';
   gespann.appendChild(seile.firstChild);
-
-  const hexe = document.createElement('div');
-  hexe.innerHTML = HEXE;
-  gespann.appendChild(hexe.firstElementChild);
+  gespann.appendChild(fahne);
 
   buehne.appendChild(gespann);
   return { buehne, gespann };
@@ -160,22 +158,76 @@ export async function fliegen() {
     img.src = 'images/logo.png';
   });
 
-  const { buehne, gespann } = bauen();
+  // Flugbahn wie beim früheren 3D-Auftritt: von rechts hinten heran, im Bogen
+  // dicht am Betrachter vorbei, dann nach links oben in die Ferne. Die Bahn
+  // liegt im Raum und wird wie durch eine Kamera (35 Grad, Abstand 10) aufs
+  // Bild gerechnet; daraus kommen Ort, Größe und Neigung.
   const B = window.innerWidth, H = window.innerHeight;
-  const G = gespann.getBoundingClientRect().width, gh = gespann.getBoundingClientRect().height;
-  // Mitte: Das Banner steht kurz lesbar im Bild.
-  const mitte = (B - G) / 2;
-  const y = (anteil) => H * anteil - gh / 2;
-  const bild = (x, yAnteil, winkel, kurve) => ({
-    transform: 'translate3d(' + x.toFixed(1) + 'px,' + y(yAnteil).toFixed(1) + 'px,0) rotate(' + winkel + 'deg)',
-    easing: kurve || 'linear',
-  });
-  const flug = gespann.animate([
-    Object.assign(bild(-G - 40, 0.66, -9, 'cubic-bezier(.2,.55,.35,1)'), { offset: 0 }),
-    Object.assign(bild(mitte - B * 0.05, 0.42, -3, 'linear'), { offset: 0.4 }),
-    Object.assign(bild(mitte + B * 0.07, 0.36, -4, 'cubic-bezier(.6,0,.9,.55)'), { offset: 0.66 }),
-    Object.assign(bild(B + 60, 0.14, -12), { offset: 1 }),
-  ], { duration: DAUER * 1000, fill: 'both' });
+  const KAMERA = 10, hh = Math.tan(17.5 * Math.PI / 180) * KAMERA, hb = hh * B / H;
+  const einheit = H / 2 / hh; // Bildpunkte je Raumeinheit in der Bildebene
+  const grenze = (w, a, b) => Math.max(a, Math.min(b, w));
+  const mass = grenze(hb / 3.1, 0.62, 1), weit = Math.max(hb, 1.2);
+  const tief = grenze(hb / 5.6, 0.16, 1), flach = grenze((hb / hh - 0.4) / 0.9, 0, 1);
+  const P = [
+    [weit + 4.5 * mass, hh * (0.1 + 0.1 * flach), -7 * tief],
+    [weit * 0.72, hh * (0.1 + 0.32 * flach), -3.2 * tief],
+    [weit * 0.1, hh * (0.06 - 0.12 * flach), 3.4 * tief],
+    [-weit * 0.66, hh * (0.1 + 0.06 * flach), 0.6 * tief],
+    [-weit - 2.5 * mass, hh * 0.7, -6 * tief],
+    [-weit - 9 * mass, hh * 1.7, -16 * tief],
+    [-weit - 18 * mass, hh * 2.9, -28 * tief],
+  ];
+  const vor = P[0].map((w, k) => 2 * w - P[1][k]), nach = P[6].map((w, k) => 2 * w - P[5][k]);
+  const Q = [vor].concat(P, [nach]);
+  const kurve = (u) => { // u von 0 bis 1 über alle Abschnitte (Catmull-Rom)
+    const x = Math.min(u, 0.999999) * (P.length - 1), i = Math.floor(x), t = x - i;
+    const p0 = Q[i], p1 = Q[i + 1], p2 = Q[i + 2], p3 = Q[i + 3];
+    return [0, 1, 2].map((k) => 0.5 * (2 * p1[k] + (p2[k] - p0[k]) * t +
+      (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t * t * t));
+  };
+  // Bogenlänge, damit das Tempo wie früher über den Weg und nicht über die Stützpunkte läuft
+  const N = 600, laengen = [0];
+  let vorher = kurve(0);
+  for (let i = 1; i <= N; i++) {
+    const p = kurve(i / N);
+    laengen.push(laengen[i - 1] + Math.hypot(p[0] - vorher[0], p[1] - vorher[1], p[2] - vorher[2]));
+    vorher = p;
+  }
+  const beiWeg = (anteil) => {
+    const ziel = grenze(anteil, 0, 1) * laengen[N];
+    let lo = 0, hi = N;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (laengen[m] < ziel) lo = m; else hi = m; }
+    const spanne = laengen[hi] - laengen[lo] || 1;
+    return kurve((lo + (ziel - laengen[lo]) / spanne) / N);
+  };
+  const aufsBild = (p) => {
+    const s = KAMERA / (KAMERA - p[2]);
+    return { x: B / 2 + p[0] * einheit * s, y: H / 2 - p[1] * einheit * s, s };
+  };
+
+  const { buehne, gespann } = bauen(grenze(0.92 * mass * einheit * 0.78, 34, 112));
+  const hexeBox = gespann.querySelector('.hexe').getBoundingClientRect(), gBox = gespann.getBoundingClientRect();
+  const ox = hexeBox.left - gBox.left + hexeBox.width * 0.5, oy = gBox.height * 0.5;
+  gespann.style.transformOrigin = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
+
+  const BILDER = 120, bilder = [];
+  for (let i = 0; i <= BILDER; i++) {
+    const anteil = i / BILDER;
+    // Tempo wie früher: zügig hinein, im Vorbeiflug etwas ruhiger, dann davon.
+    const weg = anteil * 0.72 + (0.5 - Math.cos(anteil * Math.PI) / 2) * 0.28;
+    const a = aufsBild(beiWeg(weg)), b = aufsBild(beiWeg(weg + 0.004));
+    let winkel = Math.atan2(b.y - a.y, b.x - a.x) - Math.PI; // 0 = waagrecht nach links
+    while (winkel <= -Math.PI) winkel += 2 * Math.PI;
+    // Das Banner hängt starr an der Hexe: Neigung dämpfen, damit die Schrift lesbar bleibt.
+    winkel = grenze(winkel * 0.5, -0.2, 0.32);
+    bilder.push({
+      offset: anteil,
+      opacity: anteil > 0.95 ? Math.max(0, (1 - anteil) / 0.05) : 1,
+      transform: 'translate3d(' + (a.x - ox).toFixed(1) + 'px,' + (a.y - oy).toFixed(1) + 'px,0) rotate(' +
+        winkel.toFixed(4) + 'rad) scale(' + a.s.toFixed(4) + ')',
+    });
+  }
+  const flug = gespann.animate(bilder, { duration: DAUER * 1000, fill: 'both' });
 
   if (standbild >= 0) {
     flug.pause();
