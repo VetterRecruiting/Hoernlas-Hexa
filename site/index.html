@@ -797,6 +797,18 @@ html.flying .luger{display:none}
 .hero h1 .sq{display:none}
 .hero-suche svg{animation:none}
 .hero-suche{padding-right:20px}
+
+/* ---------- Hero-Buttons: kleiner, linksbündig am Text, gleiche Höhe ---------- */
+.hero .actions{gap:10px;justify-content:flex-start;align-items:center}
+.hero .actions .btn{width:auto;min-height:44px;padding:4px 4px 4px 18px;gap:10px;font-size:.9375rem;justify-content:flex-start}
+.hero .actions .btn .arr{width:36px;height:36px}
+.hero .actions .btn--line{padding:4px 20px;justify-content:center}
+@media (max-width:760px){
+  .hero .actions{gap:8px}
+  .hero .actions .btn{padding-left:16px;gap:8px;font-size:.875rem}
+  .hero .actions .btn .arr{width:34px;height:34px}
+  .hero .actions .btn--line{padding:4px 16px}
+}
 .hero-suche strong{color:var(--yellow);font-weight:800}
 </style>
 </head>
