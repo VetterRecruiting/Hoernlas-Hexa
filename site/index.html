@@ -7,26 +7,29 @@
 <meta name="description" content="Die Hörnles Hexa Simmozheim e.V. - junger Narrenverein vom höchsten Berg in Simmozheim. Maske, Häs, Termine, Bilder und alles rund um unsere Fasnet.">
 <meta name="theme-color" content="#2B1F18">
 <link rel="icon" href="images/logo.png">
-<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');</script>
 <style>
 /* Schriften selbst gehostet (DSGVO - keine Google-Server) */
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/bricolage-grotesque.woff2") format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/grenze-gotisch.woff2") format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/hanken-grotesk.woff2") format("woff2")}
 
 /* ============ GRUNDLAGEN ============ */
 :root{
   /* Farben aus dem Häs: Braun und Grau vom Hörnle, Gelb und Rot von der Gemeinde */
-  --paper:#ECEDEA;
+  --paper:#EBEAE4;
   --card:#F8F8F6;
   --stone:#DDDEDA;
   --ink:#1F1712;
   --muted:#5E5349;
   --wood:#2B1F18;
   --wood-2:#3B2C22;
-  --red:#B5241B;
-  --red-deep:#8E1A13;
+  --night:#1D1510;
+  --grau:#8C8C88;
+  --braun:#5C3A22;
+  --red:#C4281B;
+  --red-deep:#96190F;
   --yellow:#F5B921;
   --on-dark:#F0F0EC;
   --on-dark-muted:rgba(240,240,236,.76);
@@ -40,7 +43,7 @@
   --pad:clamp(20px,4vw,56px);
   --section:clamp(80px,10vw,144px);
   --frame:8px;
-  --display:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;
+  --display:"Grenze Gotisch","Hanken Grotesk",Georgia,serif;
   --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -51,7 +54,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit}
 h1,h2,h3,h4,p,ol,ul,figure{margin:0}
-h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:0;line-height:1.02;text-wrap:balance}
 h1 em,h2 em{font-style:normal;color:var(--red)}
 .dark h1 em,.dark h2 em{color:var(--yellow)}
 ::selection{background:var(--yellow);color:var(--ink)}
@@ -100,7 +103,7 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .nav{pointer-events:auto;max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(248,248,246,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
 .brand img{width:44px;height:44px;border-radius:50%}
-.brand b{display:block;font-family:var(--display);font-size:1.0625rem;letter-spacing:-.02em;line-height:1.1}
+.brand b{display:block;font-family:var(--display);font-size:1.0625rem;letter-spacing:0;line-height:1.1}
 .brand small{display:block;font-size:.8125rem;color:var(--muted);line-height:1.2}
 .menu{display:flex;gap:2px}
 .menu a{padding:10px 12px;border-radius:999px;text-decoration:none;font-size:.9375rem;font-weight:500;transition:background .2s}
@@ -114,7 +117,7 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .mobile-menu{position:fixed;z-index:40;inset:0;padding:112px var(--pad) 32px;background:var(--paper);display:flex;flex-direction:column;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
 .menu-open .mobile-menu{visibility:visible;opacity:1}
-.mobile-menu>a{padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:1.75rem;letter-spacing:-.03em;text-decoration:none}
+.mobile-menu>a{padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:1.75rem;letter-spacing:0;text-decoration:none}
 .mm-foot{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 @media (max-width:1120px){
   .menu,.nav-cta{display:none}
@@ -128,7 +131,7 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(31,22,16,.95) 0%,rgba(31,22,16,.88) 34%,rgba(31,22,16,.58) 68%,rgba(31,22,16,.42) 100%),linear-gradient(0deg,rgba(31,22,16,.55) 0%,rgba(31,22,16,0) 40%)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr)}
 .hero-grid>div{max-width:680px}
-.hero h1{font-size:clamp(2.75rem,6vw,5.25rem);line-height:.94;letter-spacing:-.04em}
+.hero h1{font-size:clamp(2.75rem,6vw,5.25rem);line-height:.94;letter-spacing:-.01em}
 .hero .sub{margin-top:28px;font-size:clamp(1.0625rem,1.4vw,1.25rem);max-width:44ch;color:var(--on-dark)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 
@@ -136,7 +139,7 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(36px,4vw,56px)}
 .fact{padding:4px 24px;border-left:1px solid var(--line)}
 .fact:first-child{padding-left:0;border-left:0}
-.fact b{display:block;font-family:var(--display);font-size:clamp(1.375rem,2.2vw,1.875rem);letter-spacing:-.03em;line-height:1.1}
+.fact b{display:block;font-family:var(--display);font-size:clamp(1.375rem,2.2vw,1.875rem);letter-spacing:0;line-height:1.1}
 .fact span{display:block;margin-top:6px;font-size:.9375rem;color:var(--muted)}
 
 /* ============ ÜBER UNS ============ */
@@ -144,12 +147,12 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .about h2{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:32px}
 .about-copy p{max-width:54ch;color:var(--muted)}
 .about-copy p+p{margin-top:18px}
-.about-copy .pullquote{margin-top:40px;font-family:var(--display);font-weight:700;font-size:clamp(1.625rem,3vw,2.375rem);letter-spacing:-.03em;line-height:1.1;color:var(--red)}
+.about-copy .pullquote{margin-top:40px;font-family:var(--display);font-weight:700;font-size:clamp(1.625rem,3vw,2.375rem);letter-spacing:0;line-height:1.1;color:var(--red)}
 .about-visual{position:relative;justify-self:center;width:100%;max-width:440px}
 .about-visual .frame{transform:rotate(-1.5deg)}
 .about-visual img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:var(--r-md);box-shadow:var(--shadow)}
 .stamp{position:absolute;right:-18px;bottom:-22px;display:grid;place-content:center;width:124px;height:124px;border-radius:50%;background:var(--red);color:#fff;text-align:center;font-size:.875rem;line-height:1.15;transform:rotate(8deg);box-shadow:0 14px 28px -12px rgba(142,26,19,.7)}
-.stamp b{display:block;font-family:var(--display);font-size:2rem;letter-spacing:-.03em;line-height:1}
+.stamp b{display:block;font-family:var(--display);font-size:2rem;letter-spacing:0;line-height:1}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(64px,8vw,112px)}
 .trio>div{padding-top:24px;border-top:1px solid var(--line)}
 .trio h3{font-size:1.5rem;margin-bottom:12px}
@@ -204,7 +207,7 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .event{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:12px 40px;align-items:center;padding:26px 0;border-top:1px solid rgba(255,255,255,.26)}
 .event:last-child{border-bottom:1px solid rgba(255,255,255,.26)}
 .date{display:flex;align-items:baseline;gap:12px}
-.date .d{font-family:var(--display);font-weight:700;font-size:clamp(2.75rem,5vw,4rem);letter-spacing:-.04em;line-height:.9;color:var(--yellow);font-variant-numeric:tabular-nums}
+.date .d{font-family:var(--display);font-weight:700;font-size:clamp(2.75rem,5vw,4rem);letter-spacing:-.01em;line-height:.9;color:var(--yellow);font-variant-numeric:tabular-nums}
 .date .my{font-size:.9375rem;font-weight:600;line-height:1.25}
 .date .my span{display:block;font-weight:400;color:rgba(255,255,255,.8)}
 .event h3{font-size:clamp(1.5rem,2.4vw,2rem)}
@@ -221,9 +224,9 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .g-wide{flex:2.25}.g-wide .ph{aspect-ratio:3/2}
 .g-tall{flex:1}.g-tall .ph{aspect-ratio:2/3}
 .cap{display:block;margin-top:12px;font-size:.9375rem;color:var(--muted)}
-.cap b{display:block;overflow-wrap:anywhere;font-family:var(--display);font-size:1.25rem;letter-spacing:-.02em;color:var(--ink)}
+.cap b{display:block;overflow-wrap:anywhere;font-family:var(--display);font-size:1.25rem;letter-spacing:0;color:var(--ink)}
 .g-more{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:2/3;border-radius:var(--r-md);border:1.5px dashed rgba(31,23,18,.3);color:var(--muted);text-align:center;padding:20px;cursor:default}
-.g-more b{font-family:var(--display);font-size:1.375rem;letter-spacing:-.02em;color:var(--ink)}
+.g-more b{font-family:var(--display);font-size:1.375rem;letter-spacing:0;color:var(--ink)}
 .g-more span{font-size:.9375rem}
 
 /* ============ PRESSE ============ */
@@ -294,7 +297,7 @@ header{position:fixed;z-index:50;top:16px;left:0;right:0;padding:0 16px;pointer-
 .game-overlay h3{font-size:2rem}
 .game-overlay p{max-width:36ch}
 .game-overlay .mark{width:72px;color:var(--yellow)}
-.game-overlay .big{font-family:var(--display);font-weight:700;font-size:5rem;letter-spacing:-.04em;line-height:.9;color:var(--yellow)}
+.game-overlay .big{font-family:var(--display);font-weight:700;font-size:5rem;letter-spacing:-.01em;line-height:.9;color:var(--yellow)}
 .game-nameform{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .game-nameform input{min-height:52px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line-light);background:var(--wood-2);color:var(--on-dark);font:inherit;font-size:max(16px,1rem);caret-color:var(--yellow)}
 .game-nameform input::placeholder{color:rgba(240,240,236,.7)}
@@ -333,9 +336,9 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
 .foot-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
 .foot-brand{display:flex;align-items:center;gap:14px}
 .foot-brand img{width:56px;height:56px;border-radius:50%}
-.foot-brand b{display:block;font-family:var(--display);font-size:1.375rem;letter-spacing:-.02em;line-height:1.1}
+.foot-brand b{display:block;font-family:var(--display);font-size:1.375rem;letter-spacing:0;line-height:1.1}
 .foot-brand small{display:block;font-size:.875rem;color:var(--on-dark-muted)}
-.foot-claim{margin-top:22px;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.25rem);letter-spacing:-.03em;line-height:1.08;max-width:18ch;color:var(--on-dark)!important}
+.foot-claim{margin-top:22px;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.25rem);letter-spacing:0;line-height:1.08;max-width:18ch;color:var(--on-dark)!important}
 .socials{display:flex;gap:10px;margin-top:26px}
 .socials a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-light);transition:background .2s,color .2s}
 .socials a:hover{background:var(--yellow);color:var(--ink)}
@@ -407,6 +410,300 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
   .foot-top{grid-template-columns:minmax(0,1fr)}
   .lb-prev{left:8px}.lb-next{right:8px}
 }
+
+/* ============ FASNET: Schrift, Flicken, Wimpel, Konfetti ============ */
+h1,h2{font-weight:700;line-height:1}
+h3{font-weight:600;line-height:1.08}
+.brand b,.foot-brand b{font-family:var(--body);font-weight:700}
+body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='460'%3E%3Cg opacity='.5'%3E%3Crect x='38' y='52' width='9' height='5' rx='1' fill='%23C4281B' transform='rotate(24 42 54)'/%3E%3Ccircle cx='212' cy='96' r='3.2' fill='%23F5B921'/%3E%3Cpath d='M352 60l8 3-6 6z' fill='%238C8C88'/%3E%3Crect x='402' y='214' width='9' height='5' rx='1' fill='%23F5B921' transform='rotate(-32 406 216)'/%3E%3Ccircle cx='96' cy='246' r='3' fill='%235C3A22'/%3E%3Cpath d='M250 300l9 1-5 7z' fill='%23C4281B'/%3E%3Crect x='148' y='392' width='9' height='5' rx='1' fill='%238C8C88' transform='rotate(58 152 394)'/%3E%3Ccircle cx='372' cy='402' r='3.2' fill='%23C4281B'/%3E%3Cpath d='M30 380l8-2-3 8z' fill='%23F5B921'/%3E%3C/g%3E%3C/svg%3E");background-size:460px 460px}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--wood);border-radius:999px;border:3px solid var(--paper)}
+html{scrollbar-color:var(--wood) var(--paper)}
+input,textarea{caret-color:var(--red)}
+.panel{position:relative;overflow:hidden}
+.panel+.panel{margin-top:var(--frame)}
+
+/* Ringelsocke als Lesefortschritt */
+.ringel{position:fixed;z-index:60;top:0;left:0;right:0;height:6px;transform-origin:0 50%;transform:scaleX(0);background:repeating-linear-gradient(90deg,var(--yellow) 0 14px,var(--red) 14px 28px);pointer-events:none;display:none}
+@supports (animation-timeline:scroll()){
+  .ringel{display:block;animation:ringel linear both;animation-timeline:scroll(root)}
+}
+@keyframes ringel{to{transform:scaleX(1)}}
+
+/* Knöpfe und Navigation: etwas Leben */
+.btn{transition:background .2s,color .2s,border-color .2s,scale .25s var(--ease-out)}
+.btn:active{scale:.97}
+.brand img{transition:rotate .6s var(--ease-out),scale .6s var(--ease-out)}
+.brand:hover img{rotate:-14deg;scale:1.08}
+.menu a{transition:background .2s,rotate .3s var(--ease-out)}
+.menu a:hover{rotate:-2deg}
+.menu a.active{rotate:0deg}
+
+/* Schnörkel unter dem betonten Wort */
+h1 em,h2 em{position:relative;display:inline-block;white-space:nowrap;--sq:var(--yellow)}
+.dark h1 em,.dark h2 em{--sq:var(--red)}
+.sq{position:absolute;left:-1%;bottom:-.1em;width:102%;height:.15em;overflow:visible;pointer-events:none;clip-path:inset(-80% 100% -80% 0);transition:clip-path 1.1s var(--ease-out) .3s}
+.sq path{fill:none;stroke:var(--sq);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+em.drawn .sq{clip-path:inset(-80% -2% -80% 0)}
+.zier{display:block;width:min(300px,62%);height:auto;margin:0 auto clamp(40px,6vw,72px);color:var(--red)}
+.zier path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease-out)}
+.zier .raute{fill:var(--yellow);stroke:none;scale:0;transform-origin:50% 50%;transform-box:fill-box;transition:scale .5s var(--ease-out) .9s}
+.zier.in path{stroke-dashoffset:0}
+.zier.in .raute{scale:1}
+
+/* Wimpelkette */
+.wimpel{position:absolute;z-index:2;left:0;right:0;top:0;height:74px;pointer-events:none}
+.wimpel svg{display:block;width:100%;height:100%;overflow:visible}
+.wimpel .schnur{fill:none;stroke:currentColor;stroke-width:1.6;opacity:.55}
+.wimpel polygon{transform-box:fill-box;transform-origin:50% 0;animation:wehen 3.4s ease-in-out infinite alternate}
+.wimpel.still polygon{animation-play-state:paused}
+@keyframes wehen{from{rotate:-7deg}to{rotate:7deg}}
+.hero .wimpel{top:92px;color:var(--on-dark)}
+.dates .wimpel{color:#fff}
+footer .wimpel{color:var(--on-dark)}
+
+/* Hero: Fackelschein und Auftritt der Überschrift */
+@property --tx{syntax:'<percentage>';inherits:true;initial-value:72%}
+@property --ty{syntax:'<percentage>';inherits:true;initial-value:42%}
+.hero{--tx:72%;--ty:42%;animation:fackel 14s ease-in-out infinite alternate}
+.hero.hand{animation:none}
+@keyframes fackel{0%{--tx:58%;--ty:36%}50%{--tx:84%;--ty:52%}100%{--tx:66%;--ty:30%}}
+.hero::after{-webkit-mask-image:radial-gradient(circle clamp(180px,24vw,360px) at var(--tx) var(--ty),rgba(0,0,0,.18) 0,rgba(0,0,0,.6) 55%,#000 100%);mask-image:radial-gradient(circle clamp(180px,24vw,360px) at var(--tx) var(--ty),rgba(0,0,0,.18) 0,rgba(0,0,0,.6) 55%,#000 100%)}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle clamp(160px,20vw,300px) at var(--tx) var(--ty),rgba(255,176,64,.34),rgba(255,176,64,0) 70%);mix-blend-mode:soft-light;pointer-events:none}
+.hero h1{font-size:clamp(3.1rem,7.2vw,6rem);line-height:.92;text-shadow:0 2px 24px rgba(20,13,9,.55)}
+.hero .sub{text-shadow:0 1px 14px rgba(20,13,9,.7)}
+.hero h1 .w{display:inline-block}
+.hero h1.split .w{opacity:0;translate:0 .55em;rotate:7deg;transition:opacity .7s var(--ease-out),translate .9s var(--ease-out),rotate .9s var(--ease-out);transition-delay:calc(var(--i) * 90ms + 150ms)}
+.hero h1.split.go .w{opacity:1;translate:0 0;rotate:0deg}
+
+/* Laufband mit dem Spruch */
+.band{position:relative;z-index:3;margin:-22px -3vw 0;rotate:-1.6deg;background:var(--yellow);color:var(--ink);overflow:hidden;box-shadow:0 14px 30px -18px rgba(31,23,18,.5)}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:0;border-top:2px dashed rgba(31,23,18,.45)}
+.band::before{top:6px}.band::after{bottom:6px}
+.band-track{display:flex;width:max-content;animation:band 36s linear infinite}
+.band-track>span{display:flex;align-items:center;gap:26px;padding:16px 13px;font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.25rem);line-height:1;white-space:nowrap}
+.band-track svg{flex:none;width:44px;height:auto;color:var(--red-deep)}
+.band:hover .band-track{animation-play-state:paused}
+@keyframes band{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.band-track{animation:none}}
+
+/* Flicken: aufgenähte Stücke wie am Häs */
+.pullquote{display:inline-block;padding:14px 22px 16px;border-radius:12px;background:var(--yellow);color:var(--ink)!important;rotate:-1.8deg;position:relative;box-shadow:0 10px 22px -14px rgba(31,23,18,.55)}
+.pullquote::after,.trio>div::after,.stamp::after,.media-kit::after{content:"";position:absolute;inset:6px;border:2px dashed currentColor;opacity:.42;border-radius:8px;pointer-events:none}
+.trio{gap:clamp(14px,2vw,26px);align-items:start}
+.trio>div{position:relative;padding:30px 28px 32px;border-top:0;border-radius:16px;box-shadow:0 14px 30px -18px rgba(31,23,18,.55);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out),rotate .45s var(--ease-out),translate .45s var(--ease-out)}
+.trio>div:nth-child(1){background:var(--red);color:#fff;rotate:-2.2deg}
+.trio>div:nth-child(2){background:var(--yellow);color:var(--ink);rotate:1.6deg;margin-top:22px}
+.trio>div:nth-child(3){background:var(--wood);color:var(--on-dark);rotate:-1deg;margin-top:6px}
+.trio>div:hover{rotate:0deg;translate:0 -6px}
+.trio>div p{color:inherit;opacity:.92}
+.trio h3{font-size:1.75rem}
+.stamp{rotate:8deg;transform:none;transition:rotate .6s var(--ease-out),scale .6s var(--ease-out)}
+.stamp::after{border-radius:50%;inset:7px}
+.about-visual:hover .stamp{rotate:-10deg;scale:1.08}
+.about-visual .frame{transition:rotate .6s var(--ease-out);transform:none;rotate:-1.5deg}
+.about-visual:hover .frame{rotate:1deg}
+.media-kit{position:relative;rotate:1.2deg}
+.gitem .ph{transition:rotate .6s var(--ease-out),box-shadow .6s var(--ease-out)}
+.g-wide .ph{rotate:-.8deg}
+.g-row:first-child .g-tall .ph{rotate:1.4deg}
+.g-row:last-child .gitem:nth-child(1) .ph{rotate:1deg}
+.g-row:last-child .gitem:nth-child(2) .ph{rotate:-1.3deg}
+.gitem:hover .ph,.gitem:focus-visible .ph{rotate:0deg;box-shadow:0 22px 40px -22px rgba(31,23,18,.6)}
+.g-more{position:relative;overflow:hidden}
+
+/* Geschichte bei Nacht: Sterne, Mond und das Hörnle */
+#geschichte{background-color:var(--night);background-image:radial-gradient(1.6px 1.6px at 12% 18%,rgba(255,244,214,.9) 50%,transparent 52%),radial-gradient(1.2px 1.2px at 34% 62%,rgba(255,244,214,.7) 50%,transparent 52%),radial-gradient(1.8px 1.8px at 58% 28%,rgba(255,244,214,.8) 50%,transparent 52%),radial-gradient(1.1px 1.1px at 76% 74%,rgba(255,244,214,.7) 50%,transparent 52%),radial-gradient(1.5px 1.5px at 90% 40%,rgba(255,244,214,.85) 50%,transparent 52%),radial-gradient(1.1px 1.1px at 22% 88%,rgba(255,244,214,.6) 50%,transparent 52%);background-size:380px 380px}
+#geschichte::before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 48% 12%,#FFF4D6 50%,transparent 52%),radial-gradient(1.6px 1.6px at 8% 54%,#FFF4D6 50%,transparent 52%),radial-gradient(2px 2px at 84% 82%,#FFF4D6 50%,transparent 52%);background-size:520px 520px;animation:funkeln 3.2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes funkeln{from{opacity:.15}to{opacity:.9}}
+#geschichte .wrap{position:relative;z-index:1}
+#geschichte{padding-bottom:calc(var(--section) + clamp(40px,7vw,110px))}
+.mond{position:absolute;left:clamp(20px,7vw,120px);bottom:clamp(120px,16vw,230px);width:clamp(110px,15vw,210px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFE08A 0,var(--yellow) 58%,#D99A0E 100%);box-shadow:0 0 70px 6px rgba(245,185,33,.22)}
+.mond i{position:absolute;border-radius:50%;background:rgba(160,104,8,.28)}
+.mond i:nth-child(1){left:22%;top:50%;width:22%;height:22%}
+.mond i:nth-child(2){left:58%;top:24%;width:14%;height:14%}
+.mond i:nth-child(3){left:54%;top:64%;width:10%;height:10%}
+.berg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(90px,14vw,200px);color:#120C09;pointer-events:none}
+
+/* Das Häs auf gelbem Grund */
+.haes-panel{background:var(--yellow)}
+.haes-panel h2 em{color:var(--red-deep);--sq:#fff}
+.haes-panel .lead,.haes-panel .detail p,.haes-panel .note{color:#45331F}
+.haes-panel .detail,.haes-panel .colors{border-top-color:rgba(31,23,18,.28)}
+.haes-panel .detail{transition:translate .4s var(--ease-out)}
+.haes-panel .detail:hover{translate:8px 0}
+.haes-panel .haes-img img{rotate:-1.6deg;box-shadow:0 26px 44px -26px rgba(31,23,18,.7);transition:rotate .6s var(--ease-out)}
+.haes-panel .haes-img:hover img{rotate:.8deg}
+.haes-img .tag{rotate:-1.6deg}
+button.chip{cursor:pointer;font:inherit;font-size:.9375rem;font-weight:600;color:var(--ink);min-height:44px;transition:translate .3s var(--ease-out),rotate .3s var(--ease-out)}
+button.chip:hover{translate:0 -3px;rotate:-3deg}
+button.chip:active{translate:0 1px}
+
+/* Termine: Countdown und Markierungen */
+.dates{padding-top:calc(var(--section) + 28px)}
+.dates h2 em{--sq:var(--ink)}
+.dates .sec-head p,.dates .loc,.dates .event p,.dates .date .my span{color:#fff}
+.countdown{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 36px;margin:0 0 clamp(36px,4vw,56px);padding:26px 30px;border-radius:var(--r-md);background:var(--red-deep);position:relative}
+.countdown[hidden]{display:none}
+.countdown::after{content:"";position:absolute;inset:7px;border:2px dashed rgba(255,255,255,.4);border-radius:14px;pointer-events:none}
+.cd-text{flex:1 1 240px;font-size:1rem;color:rgba(255,255,255,.88)}
+.cd-text b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1;color:#fff}
+.cd-zahlen{display:flex;gap:clamp(14px,2.4vw,30px)}
+.cd-zahlen div{text-align:center;min-width:2.6ch}
+.cd-zahlen b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.5rem,5.6vw,4.25rem);line-height:.9;color:var(--yellow);font-variant-numeric:tabular-nums}
+.cd-zahlen span{display:block;margin-top:6px;font-size:.875rem;color:rgba(255,255,255,.86)}
+.cd-zahlen b.tick{animation:tick .45s var(--ease-out)}
+@keyframes tick{from{translate:0 -.18em;opacity:.4}to{translate:0 0;opacity:1}}
+.event{transition:background .3s,padding .4s var(--ease-out)}
+.event .date .d{transition:rotate .4s var(--ease-out),scale .4s var(--ease-out);transform-origin:20% 80%}
+.event:hover .date .d{rotate:-7deg;scale:1.08}
+.event.vorbei{opacity:.62}
+.event.vorbei h3{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,255,255,.6)}
+.event.naechster{padding-left:22px;padding-right:22px;border-radius:var(--r-sm);background:rgba(31,23,18,.2);border-top-color:transparent}
+.event.naechster+.event{border-top-color:transparent}
+
+/* Versteckte Hexa */
+.such-hexe{position:absolute;z-index:4;display:grid;place-items:center;width:64px;height:60px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;animation:lugen 2.8s ease-in-out infinite alternate}
+.such-hexe svg{width:54px;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.such-hexe:hover svg{scale:1.15;rotate:-8deg}
+.such-hexe svg{transition:scale .3s var(--ease-out),rotate .3s var(--ease-out)}
+@keyframes lugen{from{translate:0 3px;rotate:-4deg}to{translate:0 -4px;rotate:5deg}}
+.such-hexe.weg{animation:abflug 1.1s cubic-bezier(.5,0,.9,.4) forwards;pointer-events:none}
+@keyframes abflug{20%{translate:-14px 8px;rotate:-14deg}100%{translate:70vw -80vh;rotate:28deg;opacity:0;visibility:hidden}}
+.such-hexe--bild{left:-30px;top:18%;rotate:0deg}
+.such-hexe--mond{left:calc(clamp(20px,7vw,120px) + clamp(110px,15vw,210px) * .34);bottom:calc(clamp(120px,16vw,230px) + clamp(110px,15vw,210px) * .52);color:#1D1510}
+.such-hexe--termine{right:clamp(16px,5vw,80px);top:calc(var(--section) + 40px);color:var(--yellow)}
+.such-hexe--mehr{right:8px;bottom:6px;color:var(--red)}
+.such-hexe--fuss{right:clamp(20px,5vw,70px);top:72px;color:var(--yellow)}
+.hexa-toast{position:fixed;z-index:70;left:50%;bottom:22px;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:12px 22px 12px 14px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);translate:-50% 140%;opacity:0;transition:translate .6s var(--ease-out),opacity .3s;pointer-events:none}
+.hexa-toast.da{translate:-50% 0;opacity:1}
+.hexa-toast svg{flex:none;width:34px;height:auto;color:var(--yellow)}
+.staffel{position:fixed;z-index:75;left:0;top:0;pointer-events:none;will-change:transform}
+.staffel svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.konfetti{position:fixed;z-index:85;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Hexenflug: Tore als Ringelsocken, Sterne am Himmel */
+.game-board{background-color:var(--night);background-image:radial-gradient(1.6px 1.6px at 18% 22%,rgba(255,244,214,.8) 50%,transparent 52%),radial-gradient(1.2px 1.2px at 62% 48%,rgba(255,244,214,.6) 50%,transparent 52%),radial-gradient(1.6px 1.6px at 84% 16%,rgba(255,244,214,.75) 50%,transparent 52%),radial-gradient(1.1px 1.1px at 40% 78%,rgba(255,244,214,.55) 50%,transparent 52%);background-size:300px 300px}
+.gate i{background:repeating-linear-gradient(180deg,var(--yellow) 0 15px,var(--red) 15px 30px);box-shadow:inset 0 0 0 2px rgba(20,13,9,.4)}
+.gate .gate-top{border-bottom:12px solid var(--on-dark)}
+.gate .gate-bot{border-top:12px solid var(--on-dark)}
+.flyer{color:var(--on-dark)}
+.board-list li.me{animation:tick .6s var(--ease-out)}
+
+/* Fuß: großer Schriftzug und Besen nach oben */
+footer{position:relative;overflow:hidden;padding-top:clamp(120px,12vw,160px)}
+.fund{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:48px;padding:20px 24px;border-radius:var(--r-md);background:var(--wood-2)}
+.fund p{color:var(--on-dark)!important;max-width:52ch}
+.fund p b{color:var(--yellow);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gross{margin:clamp(32px,5vw,64px) 0 .06em;font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,15.6vw,15.5rem);line-height:.8;white-space:nowrap;text-align:center;color:var(--wood-2)!important;user-select:none;-webkit-user-select:none}
+.gross span{display:inline-block;transition:translate .5s var(--ease-out),rotate .5s var(--ease-out),color .3s}
+.gross span:hover{translate:0 -.09em;rotate:-6deg;color:var(--yellow)}
+.foot-bottom{margin-top:0}
+
+@media (max-width:960px){
+  .trio>div:nth-child(n){margin-top:0}
+  .trio{gap:14px}
+  .trio>div{padding:26px 24px 28px}
+  .mond{left:auto;right:18px;top:26px;bottom:auto;width:84px}
+  .such-hexe--mond{left:auto;right:36px;top:8px;bottom:auto}
+  .media-kit{rotate:0deg}
+  /* Text liegt hier über dem ganzen Foto: kein Lichtloch, nur der warme Schein. */
+  .hero::after{-webkit-mask-image:none;mask-image:none}
+  .hero{--tx:60%;--ty:14%}
+  @keyframes fackel{0%{--tx:26%;--ty:10%}50%{--tx:76%;--ty:18%}100%{--tx:48%;--ty:8%}}
+  .such-hexe--termine{top:62px;right:14px}
+}
+@media (max-width:600px){
+  .hero .wimpel{top:76px}
+  .wimpel{height:56px}
+  .band{margin-top:-14px}
+  .countdown{padding:22px 20px}
+  .cd-zahlen{width:100%;justify-content:space-between}
+  .such-hexe--bild{left:-14px}
+  .event.naechster{padding-left:14px;padding-right:14px}
+  .pullquote{rotate:-1deg}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero{animation:none}
+  .such-hexe,.wimpel polygon,#geschichte::before{animation:none}
+  .sq{clip-path:none;transition:none}
+  .zier path{stroke-dashoffset:0;transition:none}
+  .zier .raute{scale:1;transition:none}
+}
+
+/* Das Häs als Wanderroute: Höhenlinien, Weg und fünf Stationen */
+.haes-linien{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.haes-linien path{fill:none;stroke:var(--ink);stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hl-fein{stroke-width:1.1;opacity:.14}
+.hl-grob{stroke-width:1.8;opacity:.24}
+.haes-panel>.wrap{position:relative;z-index:1}
+.haes-ziel .quelle{margin-top:14px;font-size:.75rem;color:#45331F;opacity:.85}
+.haes-kopf{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,6vw,96px);align-items:center;margin-bottom:clamp(24px,4vw,56px)}
+.haes-kopf h2{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:24px}
+.haes-kopf .haes-img{position:relative;top:auto;width:100%;max-width:320px;justify-self:end}
+.route{position:relative}
+.route-weg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.weg-grund{fill:none;stroke:rgba(31,23,18,.5);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 12}
+.weg-lauf{fill:none;stroke:var(--red-deep);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.route-punkt{position:absolute;z-index:3;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--red-deep);border:5px solid #fff;box-shadow:0 6px 12px -4px rgba(31,23,18,.6);will-change:transform;display:none}
+.route.anim .route-punkt{display:block}
+.halte{list-style:none;margin:0;padding:0;position:relative}
+.halt{display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,24vw,330px) minmax(0,1fr);grid-template-areas:"bild marke text";align-items:center;column-gap:clamp(16px,2.5vw,36px);min-height:clamp(250px,27vw,350px);padding:12px 0}
+.halt:nth-child(even){grid-template-areas:"text marke bild"}
+.skizze{grid-area:bild;justify-self:end;width:min(100%,250px);transition:rotate .5s var(--ease-out),scale .5s var(--ease-out)}
+.halt:nth-child(even) .skizze{justify-self:start}
+.halt:hover .skizze{rotate:-4deg;scale:1.05}
+.halt:nth-child(even):hover .skizze{rotate:4deg}
+.skizze>svg{display:block;width:100%;height:auto;overflow:visible}
+.skizze .s{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.skizze .s.duenn{stroke-width:1.8;opacity:.7}
+.skizze .s.dick{stroke-width:6;stroke:var(--braun)}
+.skizze .s.rot{stroke:var(--red-deep);stroke-width:4.5}
+.marke{grid-area:marke;justify-self:start;position:relative;z-index:2;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--yellow);font-family:var(--display);font-weight:800;font-size:1.625rem;line-height:1;box-shadow:0 0 0 6px var(--yellow);transition:background .4s,color .4s,scale .5s var(--ease-out)}
+.halt:nth-child(even) .marke{justify-self:end}
+.halt-text{grid-area:text;max-width:36ch}
+.halt:nth-child(even) .halt-text{justify-self:end;text-align:right}
+.halt-text h3{font-size:clamp(1.625rem,2.6vw,2.25rem);margin-bottom:10px}
+.halt-text p{color:#45331F}
+.route.anim .skizze .s{stroke-dasharray:1 1.2;stroke-dashoffset:1.06;visibility:hidden;transition:stroke-dashoffset 1.3s var(--ease-out),visibility 0s 1.3s}
+.route.anim .skizze .f{opacity:0;transition:opacity .7s var(--ease-out) .75s}
+.route.anim .halt-text{opacity:.28;translate:0 14px;transition:opacity .7s var(--ease-out),translate .7s var(--ease-out)}
+.route.anim .marke{scale:.8}
+.route.anim .halt.da .skizze .s{stroke-dashoffset:0;visibility:visible;transition:stroke-dashoffset 1.3s var(--ease-out),visibility 0s}
+.route.anim .halt.da .skizze .f{opacity:1}
+.route.anim .halt.da .halt-text{opacity:1;translate:0 0}
+.route.anim .halt.da .marke{scale:1;background:var(--red-deep);color:#fff}
+.haes-ziel{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:clamp(20px,3vw,40px)}
+.haes-ziel .colors{justify-content:center;border-top:0;padding-top:0}
+@media (max-width:760px){
+  .haes-kopf{grid-template-columns:minmax(0,1fr)}
+  .haes-kopf .haes-img{justify-self:start;max-width:260px}
+  .halt,.halt:nth-child(even){grid-template-columns:60px minmax(0,1fr);grid-template-areas:"marke bild" "marke text";align-items:start;column-gap:14px;row-gap:6px;min-height:0;padding:22px 0}
+  .marke,.halt:nth-child(even) .marke{justify-self:start;width:44px;height:44px;font-size:1.375rem;margin-top:54px}
+  .halt:nth-child(even) .marke{justify-self:end}
+  .skizze,.halt:nth-child(even) .skizze{justify-self:start;width:158px}
+  .halt:nth-child(even) .halt-text{justify-self:start;text-align:left}
+}
+.hero-suche{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:10px 16px 10px 12px;border:1.5px dashed rgba(245,185,33,.7);border-radius:999px;font-size:.9375rem;line-height:1.35;color:#fff;background:rgba(29,21,16,.55)}
+.hero-suche svg{flex:none;width:30px;height:26px;color:var(--yellow);animation:wippen 2.6s ease-in-out infinite alternate}
+.hero-suche b{flex:none;padding:3px 10px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:.8125rem;white-space:nowrap}
+@keyframes wippen{to{translate:0 -3px;rotate:-6deg}}
+@media (prefers-reduced-motion:reduce){.hero-suche svg{animation:none}}
+/* Lugende Hexa am Bildschirmrand */
+.luger{position:fixed;right:0;top:40vh;z-index:45;width:clamp(96px,13vw,168px);pointer-events:none;overflow:hidden}
+.luger.links{right:auto;left:0;scale:-1 1}
+.luger svg{display:block;width:100%;height:auto;overflow:visible}
+.luger .l-hand{translate:46px 0;transition:translate .32s var(--ease-out) .28s}
+.luger .l-kopf{translate:150px 0;rotate:10deg;transform-box:fill-box;transform-origin:100% 60%;transition:translate .38s cubic-bezier(.5,0,.9,.4),rotate .38s}
+.luger.da .l-hand{translate:0 0;transition:translate .3s var(--ease-out)}
+.luger.da .l-hand+.l-hand{transition-delay:.09s}
+.luger.da .l-kopf{translate:-12px 0;rotate:0deg;transition:translate .6s cubic-bezier(.3,1.5,.5,1) .26s,rotate .6s cubic-bezier(.3,1.5,.5,1) .26s;animation:kichern .34s ease-in-out .95s 5 alternate}
+.luger.da .l-mund{animation:mundauf .34s ease-in-out .95s 5 alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes kichern{to{translate:-15px -5px;rotate:-3deg}}
+@keyframes mundauf{to{scale:1 1.3}}
+html.flying .luger{display:none}
+@media (prefers-reduced-motion:reduce){.skizze{transition:none}}
 </style>
 </head>
 <body>
@@ -422,6 +719,8 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
   <symbol id="insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
   <symbol id="zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 </svg>
+
+<div class="ringel" aria-hidden="true"></div>
 
 <!-- NAVIGATION -->
 <header id="header">
@@ -466,7 +765,8 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
 <main>
 <!-- HERO -->
 <a id="top"></a>
-<section class="hero dark">
+<section class="hero dark" id="hero">
+  <div class="wimpel" aria-hidden="true"></div>
   <img class="hero-bg" src="images/hero.jpg" alt="Die Hörnles Hexa vor einer alten Scheune in Simmozheim" width="900" height="600" fetchpriority="high">
   <div class="wrap hero-grid">
     <div>
@@ -476,9 +776,13 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
         <a href="#termine" class="btn btn--yellow">Termine ansehen<span class="arr"><svg width="18" height="18"><use href="#pfeil"/></svg></span></a>
         <a href="#bilder" class="btn btn--line">Bilder entdecken</a>
       </div>
+      <p class="hero-suche"><svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg><span>Auf dieser Seite haben sich fünf Hexa versteckt. Findest du alle?</span><b id="fundZahlOben">0 von 5</b></p>
     </div>
   </div>
 </section>
+
+<!-- LAUFBAND -->
+<div class="band" aria-hidden="true"><div class="band-track" id="bandTrack"><span>Vom Hörnle ra, ins Dorf nei <svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg> Simmozheims höchste Hexa <svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg></span></div></div>
 
 <!-- FAKTEN -->
 <div class="facts">
@@ -503,6 +807,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
       <div class="about-visual rv d1">
         <div class="frame"><img src="images/b1.jpg" alt="Zwei Hexa der Hörnles Hexa mit Maske, langem Haar und Besen" width="720" height="1080" loading="lazy"></div>
         <div class="stamp">seit<b>2014</b>dabei</div>
+        <button type="button" class="such-hexe such-hexe--bild" aria-label="Versteckte Hexe"><svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg></button>
       </div>
     </div>
 
@@ -525,6 +830,9 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
 
 <!-- GESCHICHTE -->
 <section id="geschichte" class="panel dark">
+  <div class="mond" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg class="berg" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 200V150C120 120 210 150 330 118 430 92 500 40 566 22c10-3 14-14 22-20 4 10 2 18 10 24 70 40 150 84 250 96 130 16 230-10 352 20v58z"/></svg>
+  <button type="button" class="such-hexe such-hexe--mond" aria-label="Versteckte Hexe"><svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg></button>
   <div class="wrap story">
     <h2>Wie aus einer Nacht <em>ein Verein</em> wurde.</h2>
     <div class="track" id="track">
@@ -561,67 +869,162 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
 </section>
 
 <!-- DAS HÄS -->
-<section id="haes" class="sec">
-  <div class="wrap haes">
-    <div class="haes-img rv">
-      <img src="images/b3.jpg" alt="Hexa der Hörnles Hexa mit geschnitzter Holzmaske und Besen am Baum" width="720" height="1080" loading="lazy">
-      <span class="tag">Maske &amp; Häs · handgemacht</span>
+<section id="haes" class="panel haes-panel">
+  <svg class="haes-linien" viewBox="0 0 1349 1944" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="hl-fein" d="M1358 1902L1354 1910Q1349 1918 1345 1925T1336 1939T1330 1948L1328 1950M1358 1638L1355 1645Q1351 1651 1350 1660T1348 1678T1346 1696T1344 1713T1345 1731T1348 1749T1352 1767T1353 1785T1349 1800T1343 1815T1333 1829T1321 1843T1311 1857T1300 1871T1288 1882T1273 1887T1257 1888T1239 1887T1222 1888T1206 1892T1191 1897T1175 1902T1158 1906T1140 1907T1124 1910T1110 1918T1095 1927T1081 1934T1067 1939T1053 1945T1044 1949L1043 1950M1358 1583L1349 1582Q1340 1582 1332 1584T1320 1595T1316 1610T1316 1628T1318 1646T1319 1664T1319 1682T1318 1699T1319 1717T1320 1735T1321 1753T1319 1770T1316 1788T1313 1805T1309 1821T1301 1836T1292 1850T1280 1861T1264 1866T1246 1866T1229 1868T1211 1872T1193 1877T1175 1882T1158 1885T1140 1886T1122 1888T1106 1895T1092 1903T1078 1909T1064 1915T1049 1922T1035 1933T1023 1944T1017 1950L1017 1950M599 1950L601 1941Q603 1932 604 1924T605 1908T603 1891T594 1875T582 1863T572 1850T562 1836T551 1823T539 1823T531 1838T523 1854T512 1867T501 1881T492 1896T484 1911T477 1925T474 1940T474 1949L474 1950M1358 1532L1349 1533Q1340 1533 1333 1530T1320 1521T1306 1511T1293 1513T1289 1529T1288 1546T1286 1564T1284 1582T1282 1600T1282 1618T1285 1635T1288 1653T1291 1671T1292 1689T1293 1706T1294 1724T1294 1742T1293 1760T1291 1777T1289 1795T1285 1811T1278 1825T1266 1835T1252 1842T1237 1848T1223 1854T1207 1860T1190 1865T1172 1869T1154 1871T1136 1872T1119 1873T1104 1879T1089 1885T1072 1890T1056 1894T1042 1901T1028 1911T1016 1924T1005 1938T999 1948L998 1950M618 1950L621 1943Q624 1935 625 1927T628 1909T628 1891T628 1873T627 1856T623 1838T615 1824T604 1812T594 1797T585 1784T576 1771T567 1758T558 1745T545 1734T530 1730T517 1737T511 1753T509 1770T508 1788T506 1806T502 1824T495 1840T488 1854T481 1868T472 1882T461 1895T450 1907T445 1923T446 1941L448 1950M1358 1481L1349 1482Q1340 1483 1332 1481T1316 1474T1302 1466T1287 1459T1271 1456T1255 1459T1245 1470T1241 1486T1242 1502T1248 1516T1253 1532T1254 1550T1254 1568T1255 1586T1256 1603T1255 1621T1256 1639T1259 1657T1261 1674T1263 1692T1267 1710T1270 1728T1273 1745T1273 1762T1272 1778T1267 1795T1259 1811T1247 1824T1234 1834T1220 1843T1206 1849T1190 1854T1172 1857T1154 1860T1136 1860T1119 1862T1103 1866T1087 1871T1069 1874T1053 1878T1039 1885T1024 1893T1011 1904T998 1918T989 1932T983 1944L981 1950M636 1950L639 1943Q642 1935 643 1927T644 1909T644 1891T645 1875T647 1859T649 1841T651 1824T652 1808T650 1793T639 1784T623 1778T611 1768T604 1753T603 1735T604 1717T602 1699T591 1687T577 1682T564 1673T556 1660T552 1642T553 1625T555 1607T548 1594T538 1596T532 1611T527 1628T523 1646T518 1664T512 1682T506 1697T500 1712T494 1728T490 1745T488 1763T486 1781T484 1799T481 1816T476 1832T469 1847T461 1860T449 1872T437 1884T428 1897T423 1912T422 1930T423 1944L424 1950M1358 1389L1355 1396Q1351 1403 1346 1410T1333 1420T1317 1422T1301 1419T1287 1414T1271 1409T1253 1409T1236 1409T1218 1407T1200 1404T1185 1406T1176 1419T1176 1436T1181 1452T1185 1468T1189 1486T1191 1504T1194 1522T1200 1538T1205 1552T1209 1568T1210 1586T1211 1603T1214 1620T1219 1636T1223 1653T1226 1671T1230 1689T1234 1706T1237 1724T1240 1742T1240 1760T1237 1777T1231 1793T1224 1807T1214 1820T1200 1829T1185 1835T1168 1838T1150 1839T1133 1840T1116 1842T1100 1846T1084 1849T1068 1851T1053 1855T1039 1861T1024 1866T1010 1873T996 1882T982 1894T970 1907T961 1921T955 1936T953 1947L952 1950M675 1950L674 1941Q674 1932 673 1923T672 1905T671 1888T671 1870T672 1853T674 1837T677 1820T682 1804T688 1790T698 1776T706 1761T706 1747T697 1737T682 1731T667 1726T656 1716T654 1700T656 1684T658 1667T661 1650T665 1632T670 1614T675 1598T681 1584T689 1570T697 1556T706 1542T714 1527T722 1513T730 1499T740 1484T746 1469T740 1457T726 1451T714 1442T709 1426T708 1408T705 1392T699 1376T695 1358T692 1341T688 1325T684 1309T683 1291T685 1273T685 1257T680 1243T671 1230T659 1228T649 1239T645 1255T640 1271T636 1287T631 1303T625 1317T621 1333T620 1351T618 1369T615 1387T611 1403T602 1415T590 1425T579 1437T568 1452T558 1465T545 1477T531 1486T518 1496T509 1509T503 1523T496 1538T491 1554T488 1571T486 1589T486 1607T487 1625T485 1642T482 1660T479 1677T476 1693T472 1710T466 1726T459 1740T453 1754T449 1770T446 1788T443 1806T438 1824T431 1840T422 1854T413 1868T403 1882T396 1898T392 1916T390 1934T389 1946L389 1950M7 1950L9 1941Q11 1932 10 1924T5 1908T2 1891T3 1873T7 1856T13 1838T18 1822T23 1808T27 1792T29 1774T21 1763T10 1769T0 1782L-6 1789M1358 1151L1351 1156Q1344 1161 1343 1170T1344 1188T1350 1204T1355 1218T1358 1226L1358 1228M1358 1346L1355 1353Q1352 1360 1348 1367T1339 1381T1326 1393T1310 1399T1293 1399T1275 1395T1257 1395T1239 1395T1222 1391T1206 1386T1190 1383T1174 1388T1164 1398T1157 1412T1156 1429T1159 1447T1164 1465T1169 1483T1172 1500T1175 1516T1178 1532T1182 1548T1187 1564T1191 1582T1194 1600T1198 1618T1203 1635T1207 1652T1211 1668T1214 1683T1218 1699T1221 1715T1224 1731T1225 1749T1224 1767T1220 1784T1213 1800T1203 1813T1189 1822T1172 1827T1154 1829T1136 1830T1119 1832T1101 1836T1083 1840T1065 1843T1049 1848T1033 1853T1016 1858T1000 1866T986 1877T974 1887T961 1898T949 1911T943 1927T940 1943L939 1950M838 1950L830 1946Q822 1942 813 1942T795 1942T778 1941T760 1942T744 1945T735 1949L733 1950M704 1950L699 1944Q694 1938 691 1930T687 1912T685 1895T684 1877T683 1859T684 1841T687 1824T692 1808T700 1794T710 1781T720 1769T731 1757T735 1742T728 1728T718 1717T705 1707T695 1694T693 1678T695 1660T698 1642T701 1625T704 1607T708 1589T713 1571T718 1555T725 1541T733 1527T742 1513T753 1500T763 1489T776 1477T789 1465T804 1455T818 1448T827 1438T820 1428T802 1424T785 1420T769 1415T754 1406T742 1393T732 1379T727 1362T726 1345T724 1329T720 1312T717 1294T717 1277T720 1259T722 1241T723 1223T726 1206T729 1188T722 1174T707 1169T689 1168T674 1162T663 1151T655 1138T647 1125T636 1113T621 1108T605 1114T596 1127T595 1145T598 1163T601 1181T601 1199T598 1216T592 1232T586 1246T578 1261T568 1273T560 1285T560 1301T562 1319T565 1336T569 1352T571 1369T568 1385T562 1399T559 1415T556 1433T548 1448T534 1459T520 1466T507 1475T498 1488T491 1502T485 1516T480 1531T475 1547T471 1564T468 1582T467 1600T468 1618T469 1635T468 1653T466 1671T464 1689T460 1705T453 1719T446 1733T440 1747T436 1763T433 1781T430 1799T426 1816T422 1832T415 1847T406 1861T394 1875T386 1889T382 1905T380 1923T380 1941L380 1950M26 1950L28 1941Q29 1932 28 1923T25 1907T23 1891T26 1873T30 1856T35 1839T41 1824T48 1809T53 1794T56 1777T55 1760T55 1742T56 1724T59 1706T63 1689T62 1672T49 1664T32 1665T14 1667T0 1668L-6 1669M1358 1138L1349 1139Q1340 1140 1332 1143T1321 1154T1321 1169T1326 1185T1333 1200T1339 1214T1343 1230T1348 1248T1350 1266T1351 1284T1350 1301T1347 1319T1343 1335T1337 1351T1328 1367T1316 1379T1300 1384T1282 1384T1264 1383T1246 1383T1229 1380T1213 1374T1197 1370T1179 1371T1163 1380T1151 1392T1143 1408T1141 1425T1143 1441T1145 1458T1149 1476T1154 1493T1157 1509T1160 1525T1163 1543T1167 1561T1172 1577T1177 1593T1182 1610T1186 1626T1190 1641T1194 1657T1198 1674T1203 1692T1206 1710T1208 1728T1209 1745T1209 1763T1206 1781T1198 1797T1185 1809T1168 1817T1150 1819T1133 1820T1116 1823T1100 1828T1083 1832T1065 1836T1048 1840T1030 1845T1012 1849T997 1856T984 1867T971 1879T957 1888T943 1897T931 1910T924 1927T922 1943L922 1950M876 1950L881 1943Q886 1936 884 1927T875 1915T859 1912T841 1910T824 1907T808 1911T792 1918T774 1921T756 1922T738 1922T721 1918T707 1907T701 1891T697 1873T695 1856T695 1838T698 1820T706 1804T716 1790T729 1778T743 1768T760 1761T776 1756T778 1747T765 1737T753 1728T743 1715T737 1699T735 1682T732 1666T727 1650T724 1632T725 1614T728 1596T730 1579T734 1561T739 1545T746 1531T756 1516T767 1504T778 1493T791 1484T804 1476T820 1471T838 1469T854 1465T867 1455T877 1442T882 1426T878 1412T863 1405T845 1403T827 1402T810 1401T792 1398T776 1391T764 1381T758 1365T757 1348T755 1330T750 1314T744 1298T740 1280T740 1262T740 1245T743 1227T748 1211T753 1197T759 1181T762 1163T759 1145T753 1129T745 1116T731 1110T714 1110T698 1108T686 1100T678 1087T674 1071T669 1055T661 1040T650 1028T639 1018T626 1017T614 1027T602 1036T586 1040T568 1037T552 1036T541 1044T537 1060T535 1078T537 1096T543 1111T548 1126T553 1141T558 1157T561 1174T563 1190T561 1206T556 1222T547 1234T534 1241T518 1246T502 1252T495 1266T498 1282T504 1296T512 1310T522 1322T530 1335T535 1351T537 1369T535 1387T534 1404T531 1422T522 1436T510 1447T499 1458T488 1470T480 1484T473 1499T466 1513T460 1527T454 1541T450 1557T450 1575T451 1593T453 1610T454 1628T454 1646T453 1664T451 1682T447 1698T441 1712T435 1726T430 1741T426 1757T424 1774T421 1792T418 1809T413 1827T407 1843T398 1856T385 1868T375 1882T371 1898T371 1916T371 1934T371 1946L371 1950M45 1950L45 1941Q45 1932 44 1923T42 1905T41 1888T44 1870T48 1852T53 1836T58 1822T65 1808T72 1793T76 1777T76 1760T75 1742T75 1725T79 1709T84 1692T87 1674T87 1658T84 1642T74 1632T58 1634T45 1643T30 1650T14 1651T0 1650L-6 1649M1358 1127L1349 1127Q1340 1126 1332 1127T1316 1132T1304 1143T1301 1159T1306 1175T1313 1190T1320 1204T1326 1218T1330 1234T1334 1252T1336 1270T1336 1287T1334 1305T1330 1323T1325 1339T1319 1353T1308 1365T1293 1371T1275 1372T1257 1372T1239 1371T1223 1366T1209 1360T1193 1358T1177 1361T1163 1367T1150 1376T1137 1388T1129 1403T1127 1418T1129 1434T1131 1451T1134 1468T1138 1486T1142 1504T1146 1522T1149 1539T1153 1557T1158 1575T1164 1592T1169 1608T1173 1625T1176 1642T1180 1660T1185 1678T1189 1696T1191 1713T1193 1731T1194 1749T1193 1767T1189 1783T1180 1796T1166 1805T1150 1809T1133 1811T1115 1814T1099 1820T1083 1824T1065 1828T1047 1833T1030 1838T1012 1840T996 1846T984 1856T973 1867T960 1877T946 1884T930 1888T914 1892T900 1889T887 1880T873 1873T856 1869T838 1869T822 1874T808 1883T794 1892T778 1898T760 1898T744 1895T730 1891T718 1881T711 1867T707 1851T707 1834T710 1818T717 1804T728 1792T740 1781T756 1774T774 1771T792 1770T807 1764T809 1751T799 1738T786 1730T772 1721T760 1709T754 1692T753 1674T751 1657T747 1639T745 1621T744 1603T745 1586T747 1568T752 1551T759 1535T770 1520T782 1507T794 1498T808 1491T824 1487T841 1485T856 1483T871 1476T884 1464T894 1450T902 1435T909 1420T917 1406T924 1392T930 1377T930 1361T922 1356T907 1363T893 1371T879 1378T863 1382T845 1384T827 1384T810 1383T794 1377T783 1367T777 1351T774 1333T770 1317T767 1302T764 1286T762 1270T761 1252T762 1234T766 1216T771 1199T776 1181T781 1164T784 1148T786 1131T788 1113T790 1096T790 1078T782 1063T767 1057T751 1060T735 1065T717 1062T703 1052T693 1038T684 1023T676 1009T670 994T665 978T662 961T657 945T650 930T641 916T632 902T622 888T609 886T600 900T596 917T592 933T587 948T579 960T564 968T547 971T529 972T511 971T494 971T483 982T483 999T486 1015T489 1032T491 1049T494 1066T497 1082T504 1097T512 1111T518 1126T522 1142T524 1159T524 1176T520 1192T508 1202T490 1204T472 1207T456 1213T448 1225T452 1239T461 1253T469 1268T477 1282T485 1296T491 1310T499 1324T507 1338T514 1353T517 1369T515 1387T513 1404T508 1420T498 1434T486 1446T477 1460T470 1474T464 1488T456 1502T448 1516T439 1530T432 1544T430 1560T433 1576T437 1592T439 1608T440 1625T440 1642T439 1660T436 1678T431 1696T426 1712T422 1728T418 1745T416 1763T414 1781T411 1799T406 1816T401 1832T392 1847T378 1858T366 1871T360 1888T360 1905T361 1923T362 1941L362 1950M61 1950L61 1941Q61 1932 61 1923T58 1905T57 1888T60 1870T64 1852T68 1836T73 1822T81 1808T89 1793T95 1778T97 1762T96 1745T95 1728T97 1710T102 1693T106 1678T109 1662T110 1646T110 1628T108 1610T100 1596T86 1592T70 1600T57 1610T46 1622T34 1632T18 1637T2 1635L-6 1632M1358 656L1353 664Q1348 671 1342 677T1332 689T1321 700T1323 711T1339 718T1353 719L1358 718M1358 1108L1349 1106Q1341 1104 1332 1104T1316 1107T1302 1114T1290 1123T1279 1134T1272 1149T1274 1165T1281 1179T1289 1193T1296 1207T1303 1222T1309 1236T1313 1252T1315 1270T1314 1286T1309 1302T1301 1317T1292 1331T1280 1342T1264 1347T1246 1348T1229 1345T1211 1340T1194 1338T1178 1342T1163 1348T1149 1356T1134 1363T1120 1371T1108 1381T1100 1395T1098 1412T1101 1428T1105 1444T1110 1461T1114 1479T1118 1497T1121 1515T1125 1532T1128 1550T1132 1567T1137 1583T1141 1600T1145 1618T1148 1635T1152 1653T1155 1671T1159 1689T1164 1706T1168 1724T1170 1742T1169 1760T1164 1775T1152 1785T1136 1788T1119 1787T1102 1788T1088 1797T1074 1807T1058 1813T1040 1819T1023 1821T1005 1819T987 1821T972 1828T963 1840T953 1851T939 1851T927 1841T914 1830T900 1821T886 1811T874 1799T864 1786T858 1770T854 1753T857 1737T868 1724T878 1712T877 1699T863 1695T845 1697T830 1692T817 1682T806 1669T797 1655T791 1639T785 1623T779 1609T774 1593T776 1575T781 1559T789 1545T799 1532T811 1523T825 1517T841 1514T859 1514T877 1515T893 1509T905 1497T914 1484T923 1470T930 1456T936 1442T943 1428T951 1414T961 1399T973 1385T983 1371T991 1357T996 1341T997 1323T994 1305T991 1287T985 1270T975 1258T959 1257T941 1261T925 1266T909 1271T893 1278T879 1286T867 1297T859 1310T849 1325T834 1332T822 1325T815 1309T810 1293T806 1277T804 1259T804 1242T804 1226T805 1209T807 1191T812 1174T817 1156T821 1138T825 1120T829 1103T834 1085T838 1069T842 1053T847 1035T846 1019T834 1011T817 1010T799 1012T781 1013T763 1013T746 1012T730 1008T717 1000T707 987T699 973T694 957T688 939T683 923T677 909T670 895T664 881T658 865T654 847T650 831T645 815T640 799T634 785T628 771T618 757T605 749T589 747T574 752T564 763T560 779T558 797T558 815T557 833T555 850T552 868T548 886T542 902T535 915T522 922T506 918T492 909T477 900T461 895T448 899T441 914T438 932T434 950T430 968T429 985T431 1003T436 1021T441 1037T445 1053T447 1071T449 1088T453 1106T459 1122T463 1138T462 1154T452 1165T438 1172T422 1177T406 1181T392 1190T387 1206T391 1222T400 1236T412 1248T422 1259T433 1272T444 1285T454 1298T465 1313T473 1328T478 1344T481 1362T482 1380T480 1397T475 1413T466 1427T459 1442T454 1458T449 1474T442 1488T433 1502T423 1516T412 1529T402 1544T399 1560T402 1576T407 1593T410 1610T409 1626T406 1642T401 1659T398 1675T396 1692T397 1710T399 1727T399 1743T399 1760T396 1777T392 1795T385 1811T376 1824T364 1833T350 1841T340 1853T337 1870T338 1888T339 1905T340 1923T340 1941L339 1950M103 1950L100 1943Q96 1935 94 1928T89 1913T85 1897T85 1880T88 1863T93 1847T99 1832T108 1818T118 1804T127 1792T138 1779T142 1763T136 1747T129 1731T127 1713T132 1696T137 1678T140 1660T142 1642T143 1625T145 1607T149 1589T154 1573T160 1559T165 1543T168 1525T165 1509T155 1499T140 1494T126 1486T116 1474T110 1458T104 1440T98 1424T88 1413T74 1413T68 1426T70 1444T73 1461T75 1479T75 1497T75 1515T75 1532T72 1549T65 1563T56 1576T46 1590T35 1603T23 1612T7 1613T-4 1609L-6 1608M-6 228L3 226Q12 224 21 222T39 222T57 224T72 219T77 204T74 188T65 174T56 160T58 146T67 133T79 120T92 107T102 93T105 76T99 60T89 46T77 36T60 34T42 34T25 32T7 28T-4 25L-6 24M-6 366L-4 357Q-2 348 0 341T6 327T11 311T12 293T7 277T-2 263L-6 257M-6 837L0 831Q5 826 7 818T12 801T21 785T32 772T44 760T54 746T63 732T71 717T77 703T81 687T74 678T57 679T41 676T32 664T30 648T27 630T25 612T27 595T28 578T23 562T16 547T10 533T5 517T1 499T-3 483T-5 473L-6 470M812 1808L809 1815Q807 1822 800 1827T787 1838T772 1848T756 1854T742 1852T734 1838T734 1822T742 1807T754 1796T770 1792T788 1794T804 1800T811 1806L812 1808M1358 289L1354 297Q1349 305 1345 312T1336 325T1324 336T1312 346T1307 359T1315 372T1327 382T1339 394T1345 410T1344 428T1339 444T1332 458T1329 474T1331 492T1332 509T1335 525T1338 541T1337 559T1332 575T1322 589T1313 604T1306 618T1297 630T1282 632T1270 622T1265 608T1266 591T1259 579T1244 578T1228 581T1212 586T1200 596T1189 609T1179 621T1174 636T1173 652T1173 669T1176 685T1182 701T1185 719T1187 737T1191 755T1190 771T1182 785T1171 797T1160 810T1160 823T1174 833T1188 839T1204 842T1220 840T1234 835T1248 829T1262 821T1276 813T1291 807T1305 802T1319 796T1333 789T1347 780T1356 774L1358 773M1358 1099L1349 1096Q1340 1094 1332 1094T1316 1096T1302 1103T1287 1113T1273 1124T1262 1136T1258 1152T1262 1168T1270 1183T1279 1197T1287 1210T1294 1224T1301 1239T1305 1255T1306 1273T1303 1291T1295 1306T1285 1318T1273 1329T1257 1335T1239 1336T1222 1333T1204 1329T1186 1330T1171 1335T1156 1343T1142 1350T1127 1356T1113 1362T1100 1370T1088 1381T1082 1397T1083 1413T1088 1428T1093 1442T1098 1458T1103 1476T1107 1493T1110 1511T1113 1529T1115 1547T1118 1564T1122 1580T1126 1596T1130 1614T1134 1632T1138 1650T1140 1667T1143 1683T1147 1699T1153 1717T1157 1735T1156 1753T1146 1765T1129 1768T1111 1764T1094 1765T1078 1773T1068 1786T1057 1798T1040 1804T1024 1803T1010 1794T994 1786T978 1788T964 1795T948 1801T931 1804T915 1801T901 1793T893 1777T894 1760T901 1744T909 1729T915 1713T919 1696T926 1680T938 1667T951 1657T962 1644T968 1628T965 1612T954 1603T939 1603T925 1609T911 1615T897 1622T883 1630T870 1641T861 1655T850 1664T836 1663T824 1652T814 1638T806 1623T798 1609T792 1593T791 1575T797 1559T806 1546T818 1537T834 1533T850 1536T865 1545T881 1550T896 1543T907 1531T916 1516T924 1502T930 1488T936 1474T942 1460T948 1445T955 1431T964 1417T976 1403T988 1391T1000 1380T1009 1367T1015 1351T1017 1333T1017 1316T1014 1298T1012 1280T1010 1262T1006 1245T998 1230T984 1223T969 1225T953 1232T937 1237T920 1239T902 1242T884 1245T866 1245T850 1242T837 1233T830 1218T828 1202T829 1184T831 1167T834 1151T837 1135T841 1118T845 1102T850 1085T855 1068T860 1052T865 1035T867 1017T860 1002T845 995T827 995T810 998T792 1000T774 1001T756 1000T740 997T727 989T716 977T709 963T702 946T697 930T692 916T686 902T679 888T673 874T668 858T664 840T661 823T656 807T650 792T645 778T638 763T630 749T619 738T605 730T589 727T572 728T556 736T547 751T545 769T545 787T544 804T543 822T541 840T539 858T534 875T526 891T511 896T496 892T482 882T467 872T453 862T437 860T425 870T424 886T425 904T424 921T421 939T416 957T412 974T410 990T412 1006T416 1022T421 1037T426 1051T430 1067T433 1085T435 1103T439 1120T438 1138T430 1152T416 1159T400 1162T383 1163T369 1170T365 1184T368 1202T373 1220T382 1236T393 1248T404 1260T415 1274T426 1288T437 1300T447 1311T457 1324T464 1341T467 1358T467 1376T465 1393T460 1408T453 1423T447 1440T444 1456T441 1470T434 1485T426 1499T415 1512T403 1524T391 1538T385 1554T386 1571T391 1589T394 1607T395 1625T393 1642T389 1660T385 1678T383 1696T384 1713T387 1731T389 1748T387 1764T383 1781T376 1797T365 1809T351 1817T334 1819T320 1826T317 1841T320 1859T324 1877T325 1895T326 1912T325 1929T323 1944L322 1950M1303 -7L1295 -3Q1287 2 1282 8T1271 19T1259 29T1243 33T1226 34T1210 41T1200 53T1196 69T1193 87T1189 103T1185 117T1180 132T1172 148T1161 160T1149 171T1136 183T1138 194T1152 195T1163 185T1174 173T1188 165T1201 157T1214 148T1226 137T1238 124T1250 112T1261 101T1271 89T1281 74T1294 64T1310 60T1326 54T1340 48T1353 43L1358 42M124 1950L120 1943Q115 1936 112 1929T106 1914T101 1898T100 1880T102 1864T108 1850T116 1836T124 1822T134 1808T146 1795T161 1786T177 1782T194 1778T208 1769T210 1754T198 1746T181 1743T164 1739T150 1729T145 1713T148 1696T152 1678T154 1660T155 1642T157 1625T161 1607T166 1591T172 1577T178 1563T182 1547T185 1529T187 1511T187 1493T184 1477T173 1468T158 1468T144 1465T134 1453T128 1438T123 1422T118 1406T111 1392T101 1380T89 1371T75 1364T65 1353T60 1339T52 1325T41 1315T29 1318T17 1330T4 1342T-4 1350L-6 1351M-6 953L-4 945Q-3 937 -1 929T5 913T11 898T21 885T31 873T39 858T43 840T48 824T54 810T62 795T71 781T79 767T87 753T94 739T100 724T107 710T117 697T129 689T145 683T161 676T175 666T184 653T183 639T170 631T153 627T137 623T122 618T109 612T94 603T81 594T71 582T65 568T59 554T54 540T49 524T44 506T39 488T35 471T32 455T31 438T31 421T30 403T35 387T45 373T55 359T61 344T67 330T79 323T96 325T113 325T128 318T139 306T146 292T148 275T148 257T148 240T148 222T148 204T147 186T147 169T147 151T151 135T160 121T166 107T166 91T161 76T152 61T142 47T131 35T121 21T111 9T100 -2T94 -7L93 -7M-6 1391L2 1393Q9 1396 16 1401T28 1411T37 1424T44 1438T50 1452T54 1468T57 1486T59 1504T60 1522T60 1539T55 1555T48 1569T39 1584T29 1596T16 1603T2 1602T-5 1598L-6 1598M1131 817L1125 811Q1118 806 1110 804T1106 810T1119 819T1129 819L1131 817M1358 218L1351 215Q1344 212 1341 219T1337 236T1334 254T1326 270T1316 282T1302 292T1287 301T1273 308T1261 318T1252 330T1247 346T1244 362T1245 378T1251 394T1258 408T1269 420T1279 433T1285 448T1290 464T1295 479T1298 495T1293 511T1279 520T1263 522T1246 522T1229 521T1211 521T1193 519T1175 517T1158 519T1145 527T1136 540T1134 556T1134 573T1134 591T1135 609T1136 627T1138 644T1139 661T1135 677T1127 692T1114 704T1097 708T1079 710T1064 718T1050 728T1035 736T1021 743T1007 752T998 763T998 778T1006 791T1015 803T1025 817T1034 830T1044 843T1056 854T1070 864T1085 871T1101 875T1119 876T1136 875T1154 875T1170 879T1184 887T1198 896T1214 901T1230 899T1241 888T1247 874T1255 861T1269 851T1283 842T1297 835T1314 830T1332 825T1348 820T1356 816L1358 815M1358 1088L1349 1086Q1340 1084 1332 1083T1315 1085T1301 1091T1288 1100T1274 1109T1259 1120T1249 1133T1244 1149T1246 1165T1254 1179T1264 1193T1274 1207T1283 1222T1290 1236T1296 1252T1298 1268T1295 1284T1287 1300T1275 1312T1262 1320T1246 1323T1229 1322T1211 1317T1193 1316T1177 1321T1163 1329T1149 1337T1134 1343T1119 1348T1103 1353T1088 1359T1074 1367T1063 1378T1061 1392T1067 1408T1073 1424T1080 1438T1085 1452T1090 1468T1093 1484T1097 1500T1100 1518T1102 1536T1103 1554T1105 1571T1108 1587T1112 1603T1117 1621T1122 1639T1124 1657T1124 1674T1124 1692T1125 1710T1120 1726T1106 1737T1092 1744T1078 1749T1063 1755T1047 1758T1031 1756T1017 1748T1003 1738T989 1730T974 1728T961 1724T958 1712T964 1696T968 1678T975 1662T982 1648T986 1632T987 1614T983 1596T971 1583T957 1576T941 1572T927 1565T925 1550T931 1534T937 1520T942 1504T947 1486T952 1468T958 1452T965 1438T973 1425T984 1413T996 1401T1010 1392T1024 1386T1037 1377T1042 1362T1040 1344T1039 1326T1038 1309T1036 1292T1033 1276T1030 1259T1026 1243T1020 1229T1012 1214T1002 1201T987 1195T971 1199T957 1208T941 1214T923 1216T905 1215T888 1213T873 1207T862 1198T855 1183T852 1167T851 1149T853 1132T856 1117T860 1102T864 1085T870 1067T876 1049T880 1032T882 1014T878 998T868 987T852 983T834 984T817 986T801 988T785 991T767 991T751 989T737 982T725 969T718 955T712 939T706 923T701 909T695 895T688 881T683 866T678 851T675 835T671 820T666 804T660 788T654 774T648 760T640 746T629 732T616 722T602 715T586 711T568 711T552 714T540 724T533 740T531 758T532 776T533 794T532 811T529 829T525 845T520 859T510 869T495 868T481 859T467 848T453 839T437 834T421 837T411 849T407 864T408 880T411 897T413 914T410 932T404 948T398 962T395 978T394 996T397 1014T402 1032T407 1048T412 1064T416 1081T418 1097T419 1113T417 1129T407 1139T390 1141T374 1139T358 1142T343 1151T339 1167T345 1183T352 1197T358 1212T363 1228T372 1243T383 1255T394 1267T404 1281T415 1296T427 1308T440 1320T449 1334T454 1351T455 1369T452 1387T446 1403T440 1417T435 1433T434 1451T431 1468T424 1484T415 1498T404 1510T391 1522T379 1532T371 1545T369 1561T373 1577T379 1593T382 1610T383 1628T381 1646T378 1664T374 1682T372 1699T373 1717T374 1735T374 1753T369 1769T357 1780T341 1785T323 1782T307 1777T293 1770T279 1764T264 1757T252 1746T241 1734T229 1724T213 1719T195 1716T179 1709T171 1696T168 1678T167 1660T167 1642T171 1625T177 1609T183 1595T188 1580T193 1564T197 1547T199 1529T201 1511T202 1493T203 1476T200 1458T191 1446T176 1440T161 1436T149 1427T141 1413T135 1398T128 1382T116 1369T104 1358T94 1346T87 1332T82 1317T76 1303T68 1289T58 1275T47 1262T34 1253T21 1255T15 1270T10 1285T0 1298L-6 1305M1102 -7L1104 2Q1105 10 1106 19T1109 37T1110 55T1109 73T1111 90T1115 106T1119 121T1115 137T1103 147T1088 153T1074 161T1061 172T1051 185T1046 200T1043 218T1036 233T1025 244T1010 252T996 257T980 262T962 264T944 262T927 261T912 268T903 280T904 295T913 308T923 319T936 329T950 336T963 346T966 360T957 374T944 383T932 392T921 405T911 419T903 433T899 449T906 460T921 458T936 450T950 441T964 433T978 426T992 420T1005 410T1010 396T1012 379T1021 367T1035 359T1047 351T1058 339T1070 329T1085 319T1099 310T1112 300T1127 290T1142 283T1158 281T1175 281T1187 273T1198 262T1214 256T1232 252T1246 244T1253 231T1261 217T1273 207T1289 200T1307 198T1322 193T1327 179T1325 161T1324 144T1324 126T1328 110T1332 94T1338 78T1349 67T1357 64L1358 64M173 1950L165 1947Q158 1944 151 1940T139 1931T132 1918T126 1903T121 1888T121 1870T125 1854T130 1840T137 1825T148 1811T161 1801T177 1795T195 1792T212 1788T228 1784T245 1783T260 1791T272 1804T281 1818T290 1832T297 1847T302 1861T305 1877T306 1895T304 1912T298 1928T291 1942T285 1949L285 1950M-6 1009L2 1005Q9 1001 14 994T20 978T23 961T25 943T30 927T39 913T49 901T58 888T64 874T66 858T69 840T74 824T80 810T88 795T97 782T105 767T112 753T117 738T122 724T130 711T144 701T158 693T172 686T186 678T200 670T216 665T233 666T249 669T266 674T282 679T298 682T305 673T299 657T287 644T278 631T269 618T261 604T252 590T242 577T231 565T216 557T200 560T188 571T176 583T160 591T143 591T127 585T112 575T99 564T90 551T84 537T78 522T73 508T68 493T62 477T57 460T56 442T62 426T69 410T72 392T77 376T87 365T103 360T121 358T138 356T154 353T170 350T188 348T204 350T218 359T231 370T240 383T246 399T247 417T254 432T270 436T286 432T300 422T310 409T313 393T309 376T302 362T301 346T296 333T280 326T266 318T255 306T245 294T236 281T229 267T224 250T221 232T219 215T217 197T216 179T218 162T229 150T243 141T251 126T249 110T241 97T231 84T225 69T223 51T217 36T202 28T186 22T173 12T160 0T154 -7L154 -7M-6 1419L2 1423Q9 1426 15 1432T25 1445T32 1460T38 1474T42 1488T46 1504T48 1522T47 1539T43 1555T36 1570T28 1583T14 1591T0 1588L-6 1584M847 1595L846 1603Q844 1612 837 1613T824 1609T815 1596T811 1580T817 1564T830 1560T841 1570T845 1584T847 1593L847 1595M1358 1076L1349 1075Q1340 1074 1332 1073T1314 1072T1298 1077T1284 1086T1270 1095T1255 1106T1243 1118T1234 1132T1230 1149T1230 1165T1234 1179T1243 1191T1254 1202T1265 1213T1273 1226T1281 1239T1286 1255T1286 1273T1279 1289T1266 1301T1250 1306T1234 1302T1224 1289T1216 1275T1203 1265T1188 1267T1179 1278T1173 1294T1165 1309T1152 1321T1138 1329T1122 1334T1104 1335T1087 1336T1071 1331T1063 1316T1061 1298T1059 1280T1056 1262T1052 1245T1044 1229T1035 1214T1027 1200T1020 1186T1012 1172T998 1164T982 1168T968 1177T954 1187T937 1193T920 1194T903 1192T887 1185T874 1172T868 1156T867 1138T869 1120T873 1103T878 1085T883 1068T888 1052T893 1035T895 1017T894 1000T887 984T875 975T859 971T841 972T824 975T806 978T788 981T770 982T754 979T742 971T732 959T726 945T720 929T715 912T709 896T702 881T696 866T691 850T686 833T681 815T676 799T670 785T664 771T658 756T649 742T639 728T627 716T613 707T600 699T585 692T570 684T557 672T545 661T534 663T530 680T527 698T523 714T519 728T516 744T517 762T518 779T517 797T512 815T502 828T486 831T470 826T456 820T440 815T422 811T407 815T397 827T392 843T391 861T394 878T398 894T401 911T399 929T392 945T385 959T381 975T381 993T384 1010T387 1026T390 1042T393 1060T397 1078T397 1095T390 1109T378 1119T364 1126T348 1131T330 1136T319 1147T319 1162T325 1176T334 1190T342 1204T348 1218T354 1232T362 1246T372 1260T383 1272T392 1285T401 1298T414 1310T427 1322T437 1335T442 1351T443 1369T438 1384T429 1399T421 1413T418 1429T418 1447T418 1464T414 1479T405 1492T395 1504T382 1515T368 1525T356 1538T351 1554T355 1570T361 1584T367 1598T371 1614T372 1632T369 1650T366 1666T362 1682T360 1699T357 1717T349 1732T334 1737T316 1734T298 1731T282 1726T268 1718T254 1710T239 1704T223 1699T208 1693T195 1684T186 1671T181 1656T180 1639T184 1623T191 1609T198 1595T204 1579T208 1561T212 1543T215 1525T216 1507T216 1490T216 1472T217 1454T215 1439T204 1429T188 1424T172 1418T160 1407T153 1392T147 1378T138 1364T128 1350T118 1336T111 1319T105 1303T97 1289T86 1275T75 1261T64 1247T53 1234T41 1223T27 1214T10 1208T-2 1208L-6 1210M1068 -7L1066 2Q1064 10 1061 19T1052 33T1037 37T1021 33T1006 31T993 37T984 50T974 62T959 66T942 65T927 60T914 50T906 35T899 21T892 7T887 -4L885 -7M827 -7L819 -2Q812 3 804 6T789 11T773 17T756 21T740 19T726 10T717 -2L715 -7M690 -7L693 0Q695 7 696 16T698 34T701 51T700 68T691 81T676 88T666 99T662 115T659 133T657 151T663 166T678 172T694 167T708 160T724 156T740 158T753 155T762 142T773 128T785 114T794 101T802 88T815 76T827 64T838 52T848 53T854 69T859 85T863 101T861 117T852 129T841 140T831 153T825 169T820 186T812 202T803 216T797 232T789 248T778 260T772 275T773 293T772 311T767 327T763 343T762 360T767 376T776 390T782 404T787 421T790 438T789 455T780 467T766 474T751 481T746 494T753 507T765 519T779 527T794 533T808 539T821 548T834 560T845 571T856 583T866 594T881 600T896 596T910 584T922 573T934 562T944 550T952 536T958 520T962 502T966 486T973 473T985 463T1001 459T1019 457T1035 453T1048 446T1058 433T1066 419T1073 405T1085 392T1101 389T1113 397T1117 414T1121 431T1126 447T1128 463T1125 481T1122 498T1116 512T1105 525T1098 541T1098 559T1101 577T1104 595T1107 612T1109 629T1108 644T1101 660T1088 673T1074 681T1060 687T1046 694T1031 704T1017 713T1001 718T984 719T966 718T948 719T930 721T913 724T904 735T909 748T921 760T935 770T950 779T964 790T977 801T989 813T1000 827T1009 842T1018 856T1027 869T1037 881T1047 892T1055 905T1061 921T1068 937T1081 947T1095 945T1107 935T1120 923T1134 913T1150 909T1168 909T1186 913T1202 918T1218 922T1235 922T1249 913T1257 898T1265 885T1276 874T1290 868T1307 865T1324 864T1342 863T1355 862L1358 861M523 -7L530 -4Q538 -1 547 0T564 1T580 0T596 -2T614 -5T625 -7L628 -7M-6 1042L2 1039Q9 1035 18 1034T33 1029T44 1019T48 1004T47 988T46 971T47 953T53 937T61 924T70 912T79 898T84 882T86 866T88 850T93 833T99 817T107 803T117 789T126 775T133 760T139 746T146 731T156 719T167 708T180 699T193 691T208 685T223 683T239 686T254 691T267 699T279 708T290 718T303 726T318 735T332 744T348 749T363 744T367 730T362 713T359 697T355 680T350 664T344 650T336 636T325 624T311 613T299 600T291 586T288 570T290 552T300 539T316 532T332 526T346 518T360 509T376 502T394 498T410 492T422 482T429 467T431 449T428 433T423 417T419 399T414 383T408 369T405 353T407 335T409 318T412 302T417 286T417 268T409 252T396 243T380 242T362 246T346 251T333 250T330 238T336 222T336 204T335 186T333 169T332 151T336 133T339 115T333 101T324 89T315 76T300 69T285 66T271 60T259 49T251 35T244 21T232 10T216 4T201 -3L194 -7M-6 1453L1 1458Q8 1463 12 1470T19 1483T26 1498T30 1515T30 1532T26 1548T18 1562T7 1562T-2 1551L-6 1546M1255 451L1254 459Q1252 466 1245 473T1230 481T1214 484T1197 482T1179 478T1164 472T1153 462T1150 446T1152 428T1161 413T1174 403T1188 394T1202 386T1216 388T1226 401T1233 415T1240 430T1250 444T1255 451L1255 451M1103 1637L1103 1646Q1103 1655 1097 1661T1083 1670T1065 1671T1047 1668T1031 1663T1021 1652T1021 1635T1030 1620T1040 1608T1051 1596T1065 1589T1081 1593T1092 1604T1099 1621T1102 1634L1103 1637M1078 1506L1078 1514Q1078 1522 1071 1527T1057 1533T1040 1537T1023 1536T1007 1532T993 1525T981 1513T972 1499T968 1483T969 1466T975 1450T983 1435T993 1420T1006 1408T1023 1401T1039 1403T1049 1413T1056 1427T1065 1441T1072 1456T1075 1472T1077 1490T1077 1502L1078 1506M280 213L274 218Q268 224 264 216T262 201T270 197T277 208L280 213M276 1854L274 1863Q272 1872 267 1879T256 1892T247 1905T240 1920T230 1931T213 1932T198 1926T186 1914T175 1902T162 1893T150 1882T143 1866T143 1848T148 1832T158 1819T172 1809T188 1805T206 1803T223 1805T239 1811T251 1820T262 1832T272 1846L276 1854M219 401L219 410Q219 419 216 426T210 440T207 456T206 474T206 492T201 508T192 522T181 535T168 547T152 554T136 552T122 542T112 529T108 515T109 499T108 481T100 465T91 451T89 435T92 418T97 402T108 390T124 386T142 386T160 388T177 387T195 387T211 393T218 399L219 401M1358 1051L1349 1048Q1340 1045 1334 1039T1321 1028T1309 1019T1293 1015T1277 1010T1268 999T1267 982T1270 964T1276 948T1282 934T1289 920T1299 908T1312 899T1328 894T1346 893T1356 894L1358 894M1252 1005L1253 1014Q1253 1023 1250 1030T1243 1044T1236 1058T1228 1072T1221 1087T1212 1101T1204 1115T1198 1129T1193 1143T1186 1158T1180 1172T1172 1186T1160 1198T1143 1206T1126 1210T1109 1211T1093 1207T1078 1199T1065 1187T1056 1173T1050 1156T1045 1140T1039 1126T1030 1112T1016 1104T998 1105T982 1112T968 1123T953 1134T939 1142T923 1147T908 1142T899 1127T899 1110T902 1094T908 1080T913 1065T919 1050T922 1034T923 1017T920 1000T917 983T911 967T905 952T895 938T881 931T865 934T850 942T836 948T820 953T802 956T785 958T767 956T753 945T745 931T739 914T735 898T731 882T726 865T721 848T716 832T710 817T705 801T700 783T695 765T689 749T681 735T671 721T662 707T653 693T642 680T630 669T620 657T613 643T607 628T599 614T590 600T580 586T569 572T560 557T555 543T549 529T544 513T539 498T534 481T528 465T522 451T517 435T513 419T507 405T501 390T498 374T497 357T497 339T498 321T498 303T499 286T501 268T498 252T492 238T488 222T488 204T493 186T498 169T503 153T504 137T497 122T485 112T477 98T485 87T501 84T518 82T534 83T550 85T568 83T579 90T579 107T574 123T567 138T561 153T555 167T550 183T552 199T560 213T571 227T580 241T586 256T593 269T605 280T619 287T634 296T645 309T653 323T660 337T669 351T676 367T676 385T666 395T651 392T636 388T624 393T615 408T606 422T602 438T601 456T599 474T598 492T600 509T605 525T612 539T623 551T639 558T657 563T675 567T692 570T707 574T722 580T737 587T749 597T758 610T765 625T772 639T778 653T786 668T790 683T788 699T784 714T784 730T791 745T804 756T818 762T833 769T847 778T861 788T875 795T889 801T904 807T918 815T930 826T941 837T953 849T965 863T975 877T983 891T990 905T995 920T1001 934T1008 948T1016 962T1023 977T1030 991T1037 1005T1042 1021T1047 1037T1059 1043T1074 1038T1088 1031T1102 1022T1112 1008T1118 994T1125 980T1135 966T1149 956T1165 952T1181 955T1195 962T1209 973T1223 984T1237 993T1248 1001L1252 1005M1054 621L1052 630Q1049 638 1042 644T1026 652T1010 651T1002 640T1008 625T1023 617T1040 616T1052 619L1054 621M488 689L487 698Q485 707 481 713T470 724T455 727T439 719T426 708T419 693T421 676T423 659T419 643T412 628T407 612T409 597T422 590T438 594T446 609T450 627T456 642T465 654T476 665T484 678T488 687L488 689M403 1339L403 1347Q403 1354 400 1363T396 1380T393 1397T391 1413T388 1429T385 1447T381 1464T373 1480T362 1493T350 1503T336 1512T324 1523T316 1539T316 1556T321 1572T328 1587T333 1603T334 1621T330 1637T322 1650T309 1658T291 1660T273 1661T255 1661T238 1658T223 1652T215 1639T217 1623T226 1609T238 1595T248 1581T255 1564T257 1547T254 1529T249 1512T245 1496T243 1479T246 1461T250 1444T251 1426T249 1409T239 1395T223 1391T206 1391T190 1386T179 1375T172 1361T168 1344T171 1328T174 1312T169 1296T160 1283T149 1270T139 1257T126 1245T113 1234T99 1223T86 1212T75 1198T64 1183T51 1171T37 1161T26 1148T24 1131T32 1115T42 1102T54 1091T67 1083T81 1076T93 1067T101 1053T101 1035T98 1017T95 1000T94 982T95 964T100 948T111 938T128 933T143 927T157 918T167 905T164 893T151 885T137 876T129 863T127 847T130 830T137 814T147 801T161 790T174 779T186 769T198 758T211 747T227 740T245 741T261 748T274 756T287 765T300 775T313 787T324 797T336 810T347 824T355 838T360 854T364 872T369 888T372 904T371 921T365 937T360 953T357 971T359 988T362 1003T365 1018T368 1035T370 1053T371 1071T369 1087T362 1101T348 1109T330 1111T312 1111T295 1115T285 1127T284 1144T289 1160T295 1175T303 1189T312 1203T319 1218T326 1232T333 1246T344 1261T354 1275T361 1289T368 1303T377 1316T389 1326T399 1335L403 1339M1358 1021L1352 1015Q1345 1008 1340 1001T1330 987T1323 974T1314 960T1307 946T1309 930T1319 917T1333 912T1348 914T1356 917L1358 918M1216 1012L1216 1021Q1217 1030 1214 1039T1208 1055T1200 1069T1192 1083T1184 1097T1176 1111T1169 1126T1162 1140T1154 1153T1142 1164T1126 1169T1109 1170T1093 1163T1080 1151T1074 1135T1074 1117T1079 1101T1084 1085T1090 1069T1099 1056T1112 1046T1124 1033T1131 1017T1135 1000T1141 984T1152 974T1167 972T1183 978T1198 988T1210 1001T1216 1010L1216 1012M1004 1005L1005 1014Q1006 1023 1005 1032T1000 1047T989 1060T975 1070T961 1079T947 1086T939 1081T940 1064T942 1046T940 1028T938 1010T936 993T934 975T932 957T927 941T921 927T912 913T901 903T887 897T870 898T854 906T841 918T829 928T814 935T798 939T781 940T765 933T755 920T750 905T746 889T742 874T739 858T736 840T732 823T727 807T724 790T722 772T720 755T716 739T710 724T703 710T697 696T692 682T686 668T679 653T674 637T678 622T692 614T708 616T722 623T735 635T742 650T747 666T753 682T756 697T759 713T758 730T760 747T767 761T779 771T794 778T810 783T825 791T840 800T854 808T868 814T882 820T896 829T908 840T919 850T931 861T944 873T954 888T962 902T968 916T973 932T980 948T988 962T995 977T1001 993T1003 1003L1004 1005M602 323L600 332Q598 341 595 348T588 361T579 376T570 391T561 403T547 405T532 395T524 381T519 366T517 350T517 332T520 314T529 298T541 288T556 289T570 296T584 304T596 313T602 321L602 323M376 1342L375 1351Q375 1360 373 1369T372 1387T373 1404T373 1422T368 1440T361 1455T350 1468T335 1477T321 1483T307 1488T291 1492T275 1489T266 1477T264 1461T264 1444T266 1426T266 1408T265 1390T263 1373T254 1360T238 1359T221 1365T205 1365T192 1357T186 1343T189 1326T189 1309T184 1293T178 1278T171 1264T165 1250T159 1236T148 1223T133 1215T119 1210T105 1203T92 1192T84 1179T81 1163T84 1147T90 1133T96 1119T102 1104T110 1091T121 1080T131 1068T133 1053T127 1037T120 1023T116 1007T116 989T121 973T131 961T144 950T156 939T168 929T183 920T194 909T198 894T192 878T179 865T164 858T152 849T151 833T159 818T172 807T184 798T195 786T207 773T221 763T238 759T254 762T267 770T281 779T294 790T306 800T319 812T330 825T340 838T347 852T351 868T354 886T356 904T354 921T350 939T346 957T346 975T349 993T353 1010T357 1028T359 1046T360 1064T358 1080T350 1094T334 1098T316 1096T298 1092T280 1088T265 1092T257 1106T259 1122T265 1136T270 1152T276 1168T283 1183T289 1197T294 1211T297 1227T301 1243T309 1256T321 1266T334 1277T342 1291T349 1307T357 1321T368 1333T374 1341L376 1342M1195 1019L1192 1028Q1189 1037 1184 1044T1173 1058T1165 1072T1158 1087T1150 1100T1138 1110T1125 1109T1118 1096T1121 1078T1131 1064T1143 1053T1150 1039T1150 1021T1152 1003T1165 994T1181 999T1191 1011T1195 1018L1195 1019M841 845L840 854Q840 863 837 870T830 883T818 896T804 905T788 910T773 904T764 891T760 875T758 858T759 840T762 822T772 809T788 807T804 811T818 819T831 830T838 841L841 845M346 1033L347 1042Q347 1051 346 1060T339 1074T324 1078T308 1072T294 1065T279 1061T263 1062T247 1067T232 1074T222 1087T222 1103T229 1119T240 1133T248 1147T254 1161T260 1175T266 1190T272 1206T276 1223T280 1241T284 1258T289 1272T299 1284T310 1294T319 1307T325 1323T330 1339T338 1353T340 1369T337 1387T337 1404T340 1422T340 1439T332 1451T318 1459T302 1459T289 1449T284 1433T284 1415T286 1397T287 1380T287 1363T280 1348T268 1337T252 1334T234 1335T218 1332T209 1321T204 1305T199 1288T195 1272T191 1255T187 1238T180 1222T168 1210T154 1202T140 1197T126 1190T114 1179T109 1163T111 1145T116 1128T124 1112T136 1099T151 1091T164 1081T170 1067T167 1051T157 1037T146 1024T137 1012T134 996T139 981T149 968T160 957T171 946T185 937T200 929T213 919T219 904T218 888T212 874T206 859T201 843T199 826T201 810T208 795T219 783T234 776T250 777T264 784T276 793T289 804T300 815T312 826T323 838T332 851T337 866T340 882T341 900T339 918T336 936T333 953T333 971T336 989T340 1006T344 1022T346 1032L346 1033M325 884L325 893Q325 902 324 911T321 929T317 946T316 964T318 982T321 1000T324 1017T322 1033T309 1041T291 1040T273 1038T257 1039T241 1044T223 1049T207 1049T193 1042T181 1030T170 1018T161 1005T159 990T167 977T179 966T193 956T207 947T222 937T234 926T241 913T239 897T233 881T227 866T221 850T217 833T218 815T226 800T241 793T257 797T271 807T283 820T294 832T305 843T315 856T323 872T325 882L325 884M209 1154L206 1162Q204 1170 195 1172T177 1173T160 1173T147 1165T146 1151T157 1140T174 1134T190 1134T202 1144T208 1152L209 1154"/><path class="hl-grob" d="M1358 1844L1351 1849Q1345 1854 1339 1860T1330 1872T1321 1885T1309 1896T1294 1902T1278 1907T1261 1911T1243 1915T1225 1918T1207 1922T1190 1927T1172 1931T1154 1934T1136 1938T1120 1944T1111 1949L1109 1950M1358 1442L1352 1447Q1347 1452 1338 1453T1323 1451T1309 1445T1294 1438T1280 1431T1264 1427T1246 1427T1229 1429T1213 1436T1207 1451T1208 1468T1209 1486T1211 1502T1216 1518T1222 1534T1227 1550T1229 1568T1230 1586T1230 1603T1233 1621T1236 1639T1239 1657T1242 1674T1246 1692T1249 1710T1253 1728T1255 1745T1255 1763T1252 1781T1246 1797T1238 1810T1229 1822T1216 1832T1202 1840T1186 1845T1168 1848T1150 1849T1133 1850T1115 1852T1099 1856T1083 1859T1065 1862T1049 1867T1035 1873T1021 1881T1007 1890T994 1901T982 1914T973 1928T968 1943L966 1950M656 1950L657 1941Q658 1932 659 1923T658 1905T658 1888T659 1870T661 1852T663 1834T666 1816T671 1800T675 1784T675 1768T666 1758T651 1752T639 1743T632 1730T631 1713T633 1696T632 1678T629 1662T623 1648T618 1632T617 1614T620 1596T621 1579T623 1563T633 1551T648 1544T660 1536T666 1522T665 1504T665 1486T669 1468T671 1451T669 1434T657 1424T641 1426T627 1434T612 1441T598 1450T584 1460T572 1473T561 1487T553 1502T543 1514T532 1526T522 1540T513 1555T509 1571T507 1589T507 1607T506 1625T503 1642T498 1660T494 1678T489 1696T484 1713T479 1729T474 1745T470 1763T467 1781T465 1799T462 1816T456 1832T448 1844T437 1856T427 1868T418 1882T411 1896T406 1912T403 1930T402 1944L402 1950M1358 1118L1350 1116Q1342 1115 1334 1115T1319 1117T1305 1124T1293 1136T1286 1150T1288 1165T1294 1179T1301 1193T1308 1207T1314 1222T1319 1238T1323 1255T1324 1273T1323 1291T1319 1309T1313 1325T1307 1339T1298 1351T1283 1358T1267 1361T1250 1361T1234 1358T1220 1353T1204 1349T1186 1349T1170 1354T1156 1361T1142 1370T1128 1380T1118 1392T1113 1408T1114 1426T1117 1444T1121 1461T1124 1479T1128 1497T1132 1515T1136 1532T1140 1550T1144 1566T1149 1582T1154 1600T1159 1618T1162 1635T1165 1652T1168 1667T1172 1682T1175 1697T1178 1713T1180 1731T1182 1749T1180 1767T1174 1782T1163 1793T1147 1799T1129 1801T1111 1804T1095 1810T1079 1816T1062 1821T1046 1826T1030 1830T1012 1831T996 1834T984 1842T973 1854T961 1866T946 1874T930 1874T915 1869T903 1859T892 1849T879 1840T863 1838T847 1843T831 1847T813 1851T797 1858T783 1865T767 1871T749 1873T734 1869T724 1857T719 1841T720 1824T727 1808T738 1795T750 1786T765 1782T781 1781T799 1783T815 1780T827 1771T829 1756T823 1740T816 1726T809 1712T797 1701T785 1689T778 1674T773 1657T769 1639T765 1623T760 1607T759 1589T762 1571T766 1555T773 1541T781 1528T794 1517T808 1508T824 1502T841 1499T859 1498T875 1494T888 1486T899 1475T908 1463T916 1449T922 1435T930 1420T938 1406T947 1392T955 1378T963 1364T970 1349T974 1333T971 1316T961 1302T944 1297T928 1300T914 1309T902 1321T891 1333T880 1344T865 1354T850 1362T834 1365T817 1364T803 1355T795 1341T791 1323T788 1305T785 1287T783 1270T782 1252T783 1234T785 1216T788 1199T793 1181T798 1165T803 1149T807 1131T811 1113T813 1096T816 1078T817 1060T814 1044T802 1034T785 1030T767 1029T750 1031T734 1033T719 1029T707 1018T699 1005T691 991T685 977T681 961T676 943T670 927T663 913T656 898T649 884T644 869T638 853T633 837T628 821T622 806T614 792T602 781T589 781T580 794T577 811T577 829T578 847T577 865T573 881T567 895T562 911T557 929T547 942T532 948T517 947T502 940T488 932T472 928T459 937T452 953T450 971T452 989T457 1005T461 1021T464 1038T465 1056T467 1074T470 1092T477 1108T485 1122T493 1136T494 1152T489 1168T478 1180T462 1187T446 1192T429 1197T416 1207T413 1222T422 1236T433 1248T444 1260T454 1274T465 1289T473 1303T481 1317T487 1332T494 1346T498 1362T498 1380T497 1397T493 1413T483 1427T473 1441T465 1456T460 1470T454 1484T446 1499T437 1513T426 1527T417 1541T413 1555T416 1570T421 1584T425 1600T426 1618T424 1635T420 1653T416 1671T413 1689T412 1706T411 1724T409 1742T408 1760T406 1777T402 1795T397 1813T391 1829T381 1841T367 1849T355 1861T349 1877T349 1895T350 1912T352 1930T352 1944L352 1950M81 1950L80 1941Q78 1932 77 1923T73 1905T71 1888T74 1870T78 1852T82 1836T88 1822T97 1809T106 1794T113 1779T117 1763T115 1745T112 1728T113 1710T118 1692T123 1674T126 1657T129 1639T130 1621T130 1603T130 1586T130 1568T131 1550T126 1535T115 1525T103 1528T96 1543T89 1559T78 1571T66 1582T55 1595T43 1608T30 1620T14 1624T0 1621L-6 1618M1358 1065L1349 1064Q1340 1063 1332 1060T1314 1055T1296 1055T1280 1061T1266 1070T1254 1081T1243 1093T1233 1105T1225 1119T1218 1133T1214 1149T1209 1167T1204 1184T1206 1202T1218 1213T1236 1218T1251 1227T1260 1239T1261 1254T1250 1261T1234 1257T1222 1245T1212 1232T1198 1225T1182 1228T1166 1233T1152 1238T1138 1245T1126 1255T1113 1264T1100 1260T1089 1247T1080 1235T1070 1222T1058 1210T1047 1197T1040 1183T1034 1167T1028 1151T1019 1139T1006 1133T990 1137T976 1146T963 1155T950 1164T936 1170T920 1172T904 1170T891 1161T884 1148T881 1131T883 1113T887 1097T892 1081T898 1065T903 1049T907 1032T909 1014T906 996T900 980T891 967T879 958T863 957T845 960T827 964T810 967T792 970T774 971T758 968T746 958T738 945T732 929T727 913T722 897T717 881T712 866T707 852T701 836T696 818T690 801T684 785T679 771T672 756T663 742T654 728T643 715T630 703T617 693T604 684T593 673T584 661T577 644T571 628T561 615T549 603T534 593T520 586T506 577T498 563T500 547T506 531T507 513T504 495T500 479T495 463T491 446T488 428T485 412T478 398T473 383T470 367T471 350T471 332T469 314T465 296T464 279T466 261T466 246T464 229T460 211T458 193T457 176T450 164T437 153T429 138T423 124T416 110T410 96T403 82T394 67T384 53T375 39T366 25T356 10T353 -2L353 -7M407 -7L414 -2Q421 3 424 10T429 25T437 38T449 46T463 53T477 59T492 59T508 54T525 53T543 55T561 53T579 49T596 45T614 43T631 39T643 29T654 27T654 37T643 48T637 62T637 80T635 97T629 113T624 129T624 147T628 165T630 183T629 200T632 216T643 229T657 241T665 257T672 273T680 287T689 301T700 314T711 327T716 343T716 360T716 378T717 396T717 414T714 430T707 443T694 452T678 456T660 456T643 458T632 469T629 485T633 501T644 512T659 518T673 524T687 529T701 535T715 542T730 550T744 560T758 568T772 574T785 583T792 596T798 611T806 624T816 638T824 653T829 668T833 684T831 701T826 717T828 731T840 743T854 754T868 764T882 772T897 778T911 784T925 790T939 800T953 811T965 822T976 834T985 848T993 862T1001 877T1009 891T1016 905T1023 920T1029 934T1035 948T1042 962T1048 977T1057 991T1070 1000T1085 998T1096 987T1106 974T1114 961T1125 949T1138 938T1154 932T1172 931T1189 935T1205 941T1220 949T1236 951T1250 943T1261 930T1269 917T1278 903T1291 892T1305 886T1321 881T1339 880T1353 880L1358 880M-6 1074L2 1071Q9 1068 16 1068T32 1067T47 1062T62 1054T72 1041T76 1024T73 1007T70 989T68 971T69 953T75 937T85 923T95 909T104 895T106 879T106 861T109 843T113 827T120 813T128 800T138 787T149 775T160 763T170 751T181 740T190 728T199 715T211 705T227 705T243 711T257 722T271 733T286 743T299 754T312 765T325 775T339 785T353 796T364 809T369 823T372 840T375 858T379 875T384 891T388 907T386 925T379 941T372 955T369 971T370 989T372 1004T375 1021T378 1039T380 1056T382 1074T380 1091T373 1106T361 1116T344 1121T326 1123T311 1128T301 1139T301 1155T307 1170T315 1183T324 1196T332 1210T339 1225T345 1239T354 1254T364 1268T374 1282T382 1296T393 1309T406 1319T419 1330T426 1343T427 1359T423 1374T414 1388T408 1403T404 1419T402 1436T401 1454T398 1471T392 1485T383 1497T371 1508T357 1518T344 1529T336 1541T334 1557T339 1573T346 1587T353 1601T357 1618T357 1635T353 1653T349 1671T345 1687T335 1701T319 1705T303 1702T289 1697T273 1691T256 1686T240 1682T225 1677T212 1670T200 1658T195 1642T197 1626T204 1612T212 1598T220 1584T226 1568T230 1552T233 1536T232 1518T230 1501T229 1485T230 1468T233 1451T235 1433T229 1419T216 1412T199 1410T183 1404T171 1392T163 1378T157 1364T150 1349T145 1333T142 1316T136 1300T127 1287T117 1275T105 1263T92 1251T82 1239T72 1225T63 1211T53 1198T41 1187T26 1178T12 1169T0 1164L-6 1163M1082 607L1083 616Q1084 625 1082 634T1075 649T1064 660T1050 667T1035 674T1021 681T1007 689T991 693T973 692T955 691T939 688T929 678T929 663T937 648T949 635T961 622T972 610T982 597T989 582T994 567T998 551T1003 534T1009 518T1020 506T1037 500T1052 503T1057 517T1055 534T1053 551T1056 566T1065 579T1075 592T1080 604L1082 607M1039 1452L1040 1461Q1040 1470 1038 1478T1028 1489T1015 1487T1004 1474T1000 1458T1002 1440T1011 1426T1024 1424T1034 1435T1038 1447L1039 1452M509 682L509 691Q509 699 506 708T501 724T495 740T489 756T478 767T461 769T444 766T430 758T420 746T409 731T399 717T391 703T387 689T382 673T375 657T368 643T363 627T361 609T366 593T377 581T390 568T402 557T417 551T433 547T449 548T463 554T477 563T486 575T489 591T489 609T488 626T490 643T497 657T505 671T509 680L509 682M233 1832L233 1841Q234 1850 230 1857T218 1868T202 1871T184 1868T170 1859T166 1845T172 1831T185 1823T202 1820T219 1823T230 1829L233 1832M183 440L183 449Q184 458 183 467T179 483T171 496T158 506T145 504T136 490T129 476T124 460T122 442T127 426T142 418T160 420T174 428T182 437L183 440M301 881L302 890Q303 898 300 907T292 921T279 923T268 913T263 898T257 884T252 870T246 856T239 842T238 827T247 818T260 822T270 834T278 848T287 861T297 874L301 881M276 962L275 971Q275 980 268 984T255 982T249 968T258 957T271 959L276 962"/></svg>
+  <div class="wrap">
+    <div class="haes-kopf">
+      <div>
+        <h2 class="rv">Holz vorm Gesicht, <em>Besen</em> in der Hand.</h2>
+        <p class="lead haes-intro rv">Maske und Häs orientieren sich an unserem Namensgeber, dem Hörnle. Jedes Teil hat seinen Grund - und seine Farbe.</p>
+      </div>
+      <div class="haes-img rv d1">
+        <img src="images/b3.jpg" alt="Hexa der Hörnles Hexa mit geschnitzter Holzmaske und Besen am Baum" width="720" height="1080" loading="lazy">
+        <span class="tag">Maske &amp; Häs · handgemacht</span>
+      </div>
     </div>
-    <div class="haes-list">
-      <h2 class="rv">Holz vorm Gesicht, <em>Besen</em> in der Hand.</h2>
-      <p class="lead haes-intro rv">Maske und Häs orientieren sich an unserem Namensgeber, dem Hörnle. Jedes Teil hat seinen Grund - und seine Farbe.</p>
 
-      <div class="detail"><h3>Das Hörnle</h3><p>Unser Markenzeichen: das kleine Horn an der Stirn der Maske, direkt vom Berg geliehen.</p></div>
-      <div class="detail"><h3>Die Maske</h3><p>Von Hand aus Holz geschnitzt, dazu ein braunes Maskentuch und selbst angebrachte Pferdehaare.</p></div>
-      <div class="detail"><h3>Das Häs</h3><p>Brauner Rock mit roten und gelben Flicken, graue Schürze, rotes Oberteil, graue Stola und Fingerlinge.</p></div>
-      <div class="detail"><h3>Gelb-rote Ringelsocken</h3><p>Die wohl auffälligsten Beine der ganzen Fasnet - und ein klarer Gruß an die Gemeindefarben.</p></div>
-      <div class="detail"><h3>Der Besen</h3><p>Bei keiner Hexe darf er fehlen. Selbst gebunden, versteht sich.</p></div>
+    <div class="route" id="route">
+      <svg class="route-weg" aria-hidden="true"><path class="weg-grund" id="wegGrund"/><path class="weg-lauf" id="wegLauf"/></svg>
+      <div class="route-punkt" id="routePunkt" aria-hidden="true"></div>
+      <ol class="halte">
+        <li class="halt">
+          <div class="skizze" aria-hidden="true"><svg viewBox="0 0 200 200">
+            <path class="s duenn" d="M50 152C64 132 82 112 108 108C132 112 146 132 158 152"/>
+            <path class="s duenn" d="M80 154C90 142 98 135 108 133C120 135 127 143 136 154"/>
+            <path class="s" d="M4 166H196"/>
+            <path class="s" d="M8 166C36 160 52 120 74 96C86 82 98 76 108 76C122 76 134 86 146 102C162 124 172 158 192 166"/>
+            <path class="s" d="M100 77C97 62 102 50 114 44C110 55 112 66 117 78"/>
+            <path class="s" d="M30 166V154M24 157L30 144L36 157Z"/>
+            <path class="s" d="M168 166V156M163 158L168 147L173 158Z"/>
+            <svg class="f" x="132" y="8" width="52" height="46" viewBox="0 -16 96 84" style="color:var(--red-deep)"><use href="#hexe"/></svg>
+          </svg></div>
+          <span class="marke" aria-hidden="true">1</span>
+          <div class="halt-text"><h3>Das Hörnle</h3><p>Unser Markenzeichen: das kleine Horn an der Stirn der Maske, direkt vom Berg geliehen.</p></div>
+        </li>
+        <li class="halt">
+          <div class="skizze" aria-hidden="true"><svg viewBox="0 0 200 200">
+            <path class="f" fill="#C98A4B" d="M100 34C66 34 50 62 52 98C54 134 74 166 100 172C126 166 146 134 148 98C150 62 134 34 100 34Z"/>
+            <path class="s" d="M54 70C36 96 34 140 40 184"/>
+            <path class="s" d="M48 84C30 112 26 150 30 190"/>
+            <path class="s" d="M146 70C164 96 166 140 160 184"/>
+            <path class="s" d="M152 84C170 112 174 150 170 190"/>
+            <path class="s" d="M100 34C66 34 50 62 52 98C54 134 74 166 100 172C126 166 146 134 148 98C150 62 134 34 100 34Z"/>
+            <path class="s" d="M92 37C89 24 95 13 106 9C102 19 105 29 109 36"/>
+            <path class="s" d="M64 80C74 70 88 72 94 82"/>
+            <path class="s" d="M106 82C112 72 126 70 136 80"/>
+            <path class="f" fill="#1F1712" d="M70 92C76 85 88 85 92 95C84 99 76 98 70 92ZM108 95C112 85 124 85 130 92C124 98 116 99 108 95Z"/>
+            <path class="s" d="M100 92C96 108 87 122 91 130C97 137 106 135 109 128"/>
+            <path class="s" d="M76 144C90 155 112 155 126 142"/>
+            <path class="s duenn" d="M60 110C64 116 64 122 62 128M140 110C136 116 136 122 138 128"/>
+            <path class="f" fill="#F0F0EC" stroke="#1F1712" stroke-width="2" d="M95 151V159H103V152Z"/>
+          </svg></div>
+          <span class="marke" aria-hidden="true">2</span>
+          <div class="halt-text"><h3>Die Maske</h3><p>Von Hand aus Holz geschnitzt, dazu ein braunes Maskentuch und selbst angebrachte Pferdehaare.</p></div>
+        </li>
+        <li class="halt">
+          <div class="skizze" aria-hidden="true"><svg viewBox="0 0 200 200">
+            <path class="f" fill="#C4281B" d="M70 36L130 36L150 74L130 84L126 68L124 100L76 100L74 68L70 84L50 74Z"/>
+            <path class="f" fill="#5C3A22" d="M76 100L124 100L158 180L42 180Z"/>
+            <path class="f" fill="#8C8C88" d="M88 100L112 100L122 172L78 172Z"/>
+            <path class="f" fill="#C4281B" d="M52 152l9-10 9 10-9 10z"/>
+            <path class="f" fill="#F5B921" d="M130 146l9-10 9 10-9 10z"/>
+            <path class="f" fill="#F5B921" d="M62 122l6-7 6 7-6 7z"/>
+            <path class="s" d="M70 36L130 36L150 74L130 84L126 68L124 100L76 100L74 68L70 84L50 74Z"/>
+            <path class="s" d="M84 36C92 50 108 50 116 36"/>
+            <path class="s" d="M76 100L42 180H158L124 100"/>
+            <path class="s" d="M88 100L78 172H122L112 100"/>
+          </svg></div>
+          <span class="marke" aria-hidden="true">3</span>
+          <div class="halt-text"><h3>Das Häs</h3><p>Brauner Rock mit roten und gelben Flicken, graue Schürze, rotes Oberteil, graue Stola und Fingerlinge.</p></div>
+        </li>
+        <li class="halt">
+          <div class="skizze" aria-hidden="true"><svg viewBox="0 0 200 200">
+            <defs><clipPath id="sockeForm"><path d="M40 26L74 26L74 112C74 122 80 128 90 134L110 146C122 154 116 172 102 170L64 164C48 160 40 148 40 132Z"/></clipPath></defs>
+            <g class="f">
+              <g clip-path="url(#sockeForm)"><rect x="30" y="20" width="100" height="160" fill="#FFD85E"/><path fill="#C4281B" d="M30 40h100v14H30zM30 68h100v14H30zM30 96h100v14H30zM30 124h100v14H30zM30 152h100v14H30z"/></g>
+              <g transform="translate(72 14)" clip-path="url(#sockeForm)"><rect x="30" y="20" width="100" height="160" fill="#FFD85E"/><path fill="#C4281B" d="M30 40h100v14H30zM30 68h100v14H30zM30 96h100v14H30zM30 124h100v14H30zM30 152h100v14H30z"/></g>
+            </g>
+            <path class="s" d="M40 26L74 26L74 112C74 122 80 128 90 134L110 146C122 154 116 172 102 170L64 164C48 160 40 148 40 132Z"/>
+            <path class="s" transform="translate(72 14)" d="M40 26L74 26L74 112C74 122 80 128 90 134L110 146C122 154 116 172 102 170L64 164C48 160 40 148 40 132Z"/>
+          </svg></div>
+          <span class="marke" aria-hidden="true">4</span>
+          <div class="halt-text"><h3>Gelb-rote Ringelsocken</h3><p>Die wohl auffälligsten Beine der ganzen Fasnet - und ein klarer Gruß an die Gemeindefarben.</p></div>
+        </li>
+        <li class="halt">
+          <div class="skizze" aria-hidden="true"><svg viewBox="0 0 200 200">
+            <path class="s dick" d="M158 18L86 116"/>
+            <path class="s" d="M82 118C62 134 46 156 36 182"/>
+            <path class="s" d="M85 121C72 142 62 162 56 188"/>
+            <path class="s" d="M89 123C84 146 80 168 80 190"/>
+            <path class="s" d="M93 124C96 146 100 166 106 188"/>
+            <path class="s" d="M96 122C108 140 120 158 132 178"/>
+            <path class="s" d="M98 118C116 130 134 146 150 162"/>
+            <path class="s rot" d="M74 110L102 130M70 118L96 137"/>
+          </svg></div>
+          <span class="marke" aria-hidden="true">5</span>
+          <div class="halt-text"><h3>Der Besen</h3><p>Bei keiner Hexe darf er fehlen. Selbst gebunden, versteht sich.</p></div>
+        </li>
+      </ol>
+    </div>
 
+    <div class="haes-ziel rv">
       <div class="colors">
-        <span class="chip"><i class="swatch-braun"></i>Braun</span>
-        <span class="chip"><i class="swatch-grau"></i>Grau</span>
-        <span class="chip"><i class="swatch-gelb"></i>Gelb</span>
-        <span class="chip"><i class="swatch-rot"></i>Rot</span>
+        <button type="button" class="chip" data-farbe="braun" aria-label="Braun - Konfetti werfen"><i class="swatch-braun"></i>Braun</button>
+        <button type="button" class="chip" data-farbe="grau" aria-label="Grau - Konfetti werfen"><i class="swatch-grau"></i>Grau</button>
+        <button type="button" class="chip" data-farbe="gelb" aria-label="Gelb - Konfetti werfen"><i class="swatch-gelb"></i>Gelb</button>
+        <button type="button" class="chip" data-farbe="rot" aria-label="Rot - Konfetti werfen"><i class="swatch-rot"></i>Rot</button>
       </div>
       <p class="note">Braun &amp; Grau für die Natur rund ums Hörnle, Gelb &amp; Rot für die Farben der Gemeinde Simmozheim.</p>
+      <p class="quelle">Die Höhenlinien im Hintergrund zeigen das echte Gelände rund um Simmozheim. Höhendaten: Mapzen Terrain Tiles.</p>
     </div>
   </div>
 </section>
 
 <!-- TERMINE -->
 <section id="termine" class="panel dates">
+  <div class="wimpel" aria-hidden="true"></div>
+  <button type="button" class="such-hexe such-hexe--termine" aria-label="Versteckte Hexe"><svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg></button>
   <div class="wrap">
     <div class="sec-head rv">
       <h2>Wo du uns <em>triffst.</em></h2>
       <p>Die Termine der kommenden Kampagne - Änderungen sind bei Hexen nie ganz ausgeschlossen.</p>
     </div>
+    <div class="countdown" id="countdown" hidden>
+      <p class="cd-text">Als Nächstes<b id="cdName"></b><span id="cdDatum"></span></p>
+      <div class="cd-zahlen" role="timer" aria-label="Zeit bis zum nächsten Termin">
+        <div><b id="cdT">0</b><span>Tage</span></div>
+        <div><b id="cdH">00</b><span>Std</span></div>
+        <div><b id="cdM">00</b><span>Min</span></div>
+        <div><b id="cdS">00</b><span>Sek</span></div>
+      </div>
+    </div>
     <div class="events">
-      <div class="event">
+      <div class="event" data-datum="2026-11-11">
         <div class="date"><div class="d">11</div><div class="my">Nov<span>2026</span></div></div>
         <div class="body"><h3>Saisoneröffnung <span class="badge gold">Auftakt</span></h3><div class="loc"><svg width="14" height="14"><use href="#ort"/></svg>Ortsmitte Simmozheim</div></div>
         <p>Punkt 11:11 Uhr lassen wir die Fasnet wieder aus dem Käfig.</p>
       </div>
-      <div class="event">
+      <div class="event" data-datum="2027-01-06">
         <div class="date"><div class="d">06</div><div class="my">Jan<span>2027</span></div></div>
         <div class="body"><h3>Hexentaufe <span class="badge">Verein</span></h3><div class="loc"><svg width="14" height="14"><use href="#ort"/></svg>Vereinsheim</div></div>
         <p>Wir nehmen unsere neuen Hexa feierlich in die Reihen auf.</p>
       </div>
-      <div class="event">
+      <div class="event" data-datum="2027-01-16">
         <div class="date"><div class="d">16</div><div class="my">Jan<span>2027</span></div></div>
         <div class="body"><h3>Nachtumzug <span class="badge">Umzug</span></h3><div class="loc"><svg width="14" height="14"><use href="#ort"/></svg>Region</div></div>
         <p>Mit Fackeln und Besen durch die Nacht - unsere liebste Zeit.</p>
       </div>
-      <div class="event hot">
+      <div class="event hot" data-datum="2027-02-06">
         <div class="date"><div class="d">06</div><div class="my">Feb<span>2027</span></div></div>
         <div class="body"><h3>Großer Fasnetsumzug <span class="badge red">Highlight</span></h3><div class="loc"><svg width="14" height="14"><use href="#ort"/></svg>Simmozheim</div></div>
         <p>Unser Heimspiel mitten im Dorf. Hier sind wir komplett.</p>
       </div>
-      <div class="event">
+      <div class="event" data-datum="2027-02-08">
         <div class="date"><div class="d">08</div><div class="my">Feb<span>2027</span></div></div>
         <div class="body"><h3>Hexenball <span class="badge gold">Party</span></h3><div class="loc"><svg width="14" height="14"><use href="#ort"/></svg>Gemeindehalle</div></div>
         <p>Tanz, Musik und Maskentreiben bis tief in die Nacht.</p>
       </div>
-      <div class="event">
+      <div class="event" data-datum="2027-02-09">
         <div class="date"><div class="d">09</div><div class="my">Feb<span>2027</span></div></div>
         <div class="body"><h3>Hexenverbrennung <span class="badge">Finale</span></h3><div class="loc"><svg width="14" height="14"><use href="#ort"/></svg>Simmozheim</div></div>
         <p>Wir verabschieden die Fasnet - und freuen uns aufs nächste Jahr.</p>
@@ -633,6 +1036,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
 <!-- BILDER -->
 <section id="bilder" class="sec">
   <div class="wrap">
+    <svg class="zier rv" viewBox="0 0 300 30" aria-hidden="true"><path pathLength="1" d="M138 15c-10-12-26-12-34-2s2 22 12 14-2-18-14-12-22 20-40 14-22-22-10-26 20 8 8 16-30 2-52-10"/><path pathLength="1" d="M162 15c10-12 26-12 34-2s-2 22-12 14 2-18 14-12 22 20 40 14 22-22 10-26-20 8-8 16 30 2 52-10"/><path class="raute" d="M150 6l8 9-8 9-8-9z"/></svg>
     <div class="sec-head rv">
       <h2>Ein Blick <em>unter die Masken.</em></h2>
     </div>
@@ -660,6 +1064,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
           <b>Mehr folgt</b>
           <span>nach der nächsten Kampagne</span>
+          <button type="button" class="such-hexe such-hexe--mehr" aria-label="Versteckte Hexe"><svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg></button>
         </div>
       </div>
     </div>
@@ -725,6 +1130,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
 <!-- INSTAGRAM -->
 <section id="instagram" class="sec">
   <div class="wrap">
+    <svg class="zier rv" viewBox="0 0 300 30" aria-hidden="true"><path pathLength="1" d="M138 15c-10-12-26-12-34-2s2 22 12 14-2-18-14-12-22 20-40 14-22-22-10-26 20 8 8 16-30 2-52-10"/><path pathLength="1" d="M162 15c10-12 26-12 34-2s-2 22-12 14 2-18 14-12 22 20 40 14 22-22 10-26-20 8-8 16 30 2 52-10"/><path class="raute" d="M150 6l8 9-8 9-8-9z"/></svg>
     <div class="ig-head rv">
       <div>
         <h2>Mittendrin auf <em>Instagram</em></h2>
@@ -799,6 +1205,8 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
 
 <!-- FOOTER -->
 <footer class="dark">
+  <div class="wimpel" aria-hidden="true"></div>
+  <button type="button" class="such-hexe such-hexe--fuss" aria-label="Versteckte Hexe"><svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg></button>
   <div class="wrap">
     <div class="foot-top">
       <div>
@@ -828,6 +1236,11 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
         <a href="mailto:hoernleshexa@gmail.com">hoernleshexa@gmail.com</a>
       </div>
     </div>
+    <div class="fund">
+      <p>Auf dieser Seite haben sich fünf Hexa versteckt. Gefunden: <b id="fundZahl">0 von 5</b></p>
+      <button type="button" class="btn btn--yellow btn--sm" id="nachOben">Zurück aufs Hörnle<span class="arr"><svg width="16" height="16" style="transform:rotate(-90deg)"><use href="#pfeil"/></svg></span></button>
+    </div>
+    <p class="gross" id="gross" aria-hidden="true">Hörnles Hexa</p>
     <div class="foot-bottom">
       <span>© 2026 Hörnles Hexa Simmozheim e.V.</span>
       <div class="legal">
@@ -837,6 +1250,8 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
     </div>
   </div>
 </footer>
+
+<div class="hexa-toast" id="hexaToast" role="status" aria-live="polite"><svg viewBox="0 -16 96 84" aria-hidden="true"><use href="#hexe"/></svg><span id="hexaToastText"></span></div>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Bildansicht">
@@ -1063,7 +1478,7 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
     var los=function(){
       if(document.hidden){document.addEventListener('visibilitychange',function einmal(){if(!document.hidden){document.removeEventListener('visibilitychange',einmal);los();}});return;}
       try{sessionStorage.setItem('hexaIntro','1');}catch(e){}
-      import('./js/intro.js').then(function(m){return m.fliegen();}).catch(function(){});
+      import('./js/intro.js').then(function(m){return m.fliegen();}).then(function(){window.dispatchEvent(new Event('hexa:auftritt-ende'));}).catch(function(){});
     };
     if(document.readyState==='complete')setTimeout(los,250);
     else window.addEventListener('load',function(){setTimeout(los,250);});
@@ -1374,5 +1789,6 @@ footer{margin:0 var(--frame) var(--frame);border-radius:var(--r-lg);padding:clam
   }
 })();
 </script>
+<script src="js/fasnet.js" defer></script>
 </body>
 </html>
