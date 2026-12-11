@@ -80,7 +80,8 @@ const HEXE = `
     <path fill="#5C3A22" d="M242 100C228 72 236 42 262 33c17-5 31 4 33 21-12-8-30-8-42 2-6 13-6 28-2 44Z"/>
     <!-- Maske im Profil: Hakennase, Kinn, Grinsen mit Zahn -->
     <path fill="#C98A4B" d="M250 52c12-9 30-5 38 7l3 10c13 4 29 13 32 25 1 8-9 10-17 5l-10-1c-1 4 0 7 2 10 6 5 12 12 10 21-4 8-18 10-30 6-16-5-28-15-32-31-4-18-4-39 4-52Z"/>
-    <path fill="#E9D7B0" d="M268 46c0-12 8-20 18-22-4 8-4 16 0 24Z"/>
+    <path fill="#D49A5A" d="M265 48C263 39 270 33 278 33C286 33 291 40 289 48C287 54 281 57 275 56C270 55 266 52 265 48Z"/>
+    <path fill="none" stroke="#7A4A22" stroke-width="2" d="M271 41c3-3 7-4 11-3"/>
     <path fill="none" stroke-width="5.5" d="M262 63c8-6 19-5 27 4"/>
     <ellipse cx="276" cy="75" rx="6" ry="5" fill="#1F1712" stroke="none"/>
     <circle cx="278" cy="73.5" r="1.8" fill="#F5B921" stroke="none"/>
