@@ -509,25 +509,6 @@
     window.addEventListener('scroll', function () { if (!lTick) { lTick = true; requestAnimationFrame(lugen); } }, { passive: true });
   }
 
-  /* ---------- Faktenkarte: neigt sich leicht zur Maus ---------- */
-  var fakten = $('fakten');
-  if (fakten && !reduce && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    fakten.addEventListener('pointermove', function (e) {
-      var r = fakten.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      fakten.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg');
-      fakten.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
-      fakten.style.setProperty('--gx', (x * 100).toFixed(0) + '%');
-      fakten.style.setProperty('--gy', (y * 100).toFixed(0) + '%');
-    });
-    fakten.addEventListener('pointerleave', function () {
-      fakten.style.setProperty('--rx', '0deg');
-      fakten.style.setProperty('--ry', '0deg');
-      fakten.style.setProperty('--gx', '50%');
-      fakten.style.setProperty('--gy', '0%');
-    });
-  }
-
   /* ---------- Termine: was war, was kommt, wie lange noch ---------- */
   var termine = [].slice.call(document.querySelectorAll('.event[data-datum]'));
   var cd = $('countdown');
